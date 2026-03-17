@@ -23,8 +23,8 @@ final class CollectionTest extends UnitTestCase
     {
         parent::setUp();
 
-        /** @var Collection<TestingModel> $subject */
         $subject = new Collection();
+        self::assertInstanceOf(Collection::class, $subject);
         $this->subject = $subject;
     }
 
@@ -166,8 +166,8 @@ final class CollectionTest extends UnitTestCase
     {
         $this->addModelsToFixture(['foo']);
 
-        /** @var TestingModel $firstItem */
         $firstItem = $this->subject->first();
+        self::assertInstanceOf(TestingModel::class, $firstItem);
         self::assertSame(
             'foo',
             $firstItem->getTitle(),
@@ -187,8 +187,8 @@ final class CollectionTest extends UnitTestCase
     {
         $this->addModelsToFixture(['bar', 'foo']);
 
-        /** @var TestingModel $firstItem */
         $firstItem = $this->subject->first();
+        self::assertInstanceOf(TestingModel::class, $firstItem);
         self::assertSame(
             'bar',
             $firstItem->getTitle(),
@@ -599,8 +599,8 @@ final class CollectionTest extends UnitTestCase
         ): int
             => $this->sortByTitleAscending($firstModel, $secondModel));
 
-        /** @var TestingModel $firstItem */
         $firstItem = $this->subject->first();
+        self::assertInstanceOf(TestingModel::class, $firstItem);
         self::assertSame(
             'Alpha',
             $firstItem->getTitle(),
@@ -617,8 +617,8 @@ final class CollectionTest extends UnitTestCase
         ): int
             => $this->sortByTitleAscending($firstModel, $secondModel));
 
-        /** @var TestingModel $firstItem */
         $firstItem = $this->subject->first();
+        self::assertInstanceOf(TestingModel::class, $firstItem);
         self::assertSame(
             'Alpha',
             $firstItem->getTitle(),
@@ -635,8 +635,8 @@ final class CollectionTest extends UnitTestCase
         ): int
             => $this->sortByTitleDescending($firstModel, $secondModel));
 
-        /** @var TestingModel $firstItem */
         $firstItem = $this->subject->first();
+        self::assertInstanceOf(TestingModel::class, $firstItem);
         self::assertSame(
             'Beta',
             $firstItem->getTitle(),
@@ -659,8 +659,8 @@ final class CollectionTest extends UnitTestCase
     #[Test]
     public function appendEmptyListToEmptyListMakesEmptyList(): void
     {
-        /** @var Collection<TestingModel> $otherList */
         $otherList = new Collection();
+        self::assertInstanceOf(Collection::class, $otherList);
         $this->subject->append($otherList);
 
         self::assertTrue(
@@ -671,8 +671,8 @@ final class CollectionTest extends UnitTestCase
     #[Test]
     public function appendTwoItemListToEmptyListMakesTwoItemList(): void
     {
-        /** @var Collection<TestingModel> $otherList */
         $otherList = new Collection();
+        self::assertInstanceOf(Collection::class, $otherList);
         $model1 = new TestingModel();
         $otherList->add($model1);
         $model2 = new TestingModel();
@@ -688,8 +688,8 @@ final class CollectionTest extends UnitTestCase
     {
         $this->addModelsToFixture(['First', 'Second']);
 
-        /** @var Collection<TestingModel> $otherList */
         $otherList = new Collection();
+        self::assertInstanceOf(Collection::class, $otherList);
         $this->subject->append($otherList);
 
         self::assertCount(2, $this->subject);
@@ -703,8 +703,8 @@ final class CollectionTest extends UnitTestCase
 
         $this->subject->add($model);
 
-        /** @var Collection<TestingModel> $otherList */
         $otherList = new Collection();
+        self::assertInstanceOf(Collection::class, $otherList);
         $otherList->add($model);
 
         $this->subject->append($otherList);
@@ -715,8 +715,8 @@ final class CollectionTest extends UnitTestCase
     #[Test]
     public function appendTwoItemListKeepsOrderOfAppendedItems(): void
     {
-        /** @var Collection<TestingModel> $otherList */
         $otherList = new Collection();
+        self::assertInstanceOf(Collection::class, $otherList);
         $model1 = new TestingModel();
         $otherList->add($model1);
         $model2 = new TestingModel();
@@ -736,8 +736,8 @@ final class CollectionTest extends UnitTestCase
         $model = new TestingModel();
         $this->subject->add($model);
 
-        /** @var Collection<TestingModel> $otherList */
         $otherList = new Collection();
+        self::assertInstanceOf(Collection::class, $otherList);
         $otherModel = new TestingModel();
         $otherList->add($otherModel);
 

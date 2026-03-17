@@ -121,8 +121,8 @@ final class AbstractModelTest extends FunctionalTestCase
         $this->subject->addCompositionRecord($childRecord);
         $this->dataMapper->save($this->subject);
 
-        /** @var TestingChildModel $firstCloneChild */
         $firstCloneChild = (clone $this->subject)->getComposition()->first();
+        self::assertInstanceOf(TestingChildModel::class, $firstCloneChild);
         self::assertSame($childRecord->getTitle(), $firstCloneChild->getTitle());
         self::assertNotSame($childRecord, $firstCloneChild);
     }
