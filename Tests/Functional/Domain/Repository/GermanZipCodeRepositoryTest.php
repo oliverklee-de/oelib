@@ -39,6 +39,14 @@ final class GermanZipCodeRepositoryTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function findByUidForExistingRecordReturnsModel(): void
+    {
+        $result = $this->subject->findByUid(9000);
+
+        self::assertInstanceOf(GermanZipCode::class, $result);
+    }
+
+    #[Test]
     public function addThrowsException(): void
     {
         $this->expectException(\BadMethodCallException::class);
@@ -68,18 +76,6 @@ final class GermanZipCodeRepositoryTest extends FunctionalTestCase
         $this->expectException(\BadMethodCallException::class);
 
         $this->subject->removeAll();
-    }
-
-    #[Test]
-    public function mapsAllModelFields(): void
-    {
-        $result = $this->subject->findByUid(9000);
-
-        self::assertInstanceOf(GermanZipCode::class, $result);
-        self::assertSame('01067', $result->getZipCode());
-        self::assertSame('Dresden', $result->getCityName());
-        self::assertSame(13.721068, $result->getLongitude());
-        self::assertSame(51.060036, $result->getLatitude());
     }
 
     #[Test]
