@@ -36,6 +36,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class TestingFrameworkTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $testExtensionsToLoad = ['oliverklee/oelib'];
 
     private TestingFramework $subject;
@@ -1312,7 +1314,7 @@ final class TestingFrameworkTest extends FunctionalTestCase
     #[Test]
     public function createFakeFrontEndSetsRequestTypoScript(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/createFakeFrontEnd/Page.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/createFakeFrontEnd/Page.csv');
 
         $this->subject->createFakeFrontEnd(1);
 
@@ -1328,7 +1330,7 @@ final class TestingFrameworkTest extends FunctionalTestCase
             self::markTestSkipped('This feature is only available in TYPO3 v12.');
         }
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/createFakeFrontEnd/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/createFakeFrontEnd/PageWithTemplate.csv');
 
         $this->subject->createFakeFrontEnd(1);
 

@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class CurrencyMapperTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $testExtensionsToLoad = ['oliverklee/oelib', 'sjbr/static-info-tables'];
 
     protected array $coreExtensionsToLoad = ['typo3/cms-extensionmanager'];
@@ -37,7 +39,7 @@ final class CurrencyMapperTest extends FunctionalTestCase
     {
         $connection = $this->getConnectionPool()->getConnectionForTable('static_currencies');
         if ($connection->count('*', 'static_currencies', []) === 0) {
-            $this->importCSVDataSet(__DIR__ . '/Fixtures/Currencies.csv');
+            $this->importCSVDataSet(self::FIXTURES_PATH . '/Currencies.csv');
         }
     }
 

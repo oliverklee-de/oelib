@@ -17,6 +17,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class GermanZipCodeRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $testExtensionsToLoad = ['oliverklee/oelib'];
 
     private GermanZipCodeRepository $subject;
@@ -27,7 +29,7 @@ final class GermanZipCodeRepositoryTest extends FunctionalTestCase
 
         $this->subject = $this->get(GermanZipCodeRepository::class);
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ZipCodes.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/ZipCodes.csv');
     }
 
     #[Test]
