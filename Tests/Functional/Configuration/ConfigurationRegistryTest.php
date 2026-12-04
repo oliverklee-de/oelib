@@ -19,6 +19,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class ConfigurationRegistryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/ConfigurationRegistry';
+
     protected array $testExtensionsToLoad = ['oliverklee/oelib'];
 
     private TestingFramework $testingFramework;
@@ -90,7 +92,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
     #[Test]
     public function getByNamespaceForNonEmptyNamespaceReturnsConfigurationInstance(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
         PageFinder::getInstance()->setPageUid(1);
 
         self::assertInstanceOf(
@@ -102,7 +104,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
     #[Test]
     public function getByNamespaceForTheSameNamespaceCalledTwoTimesReturnsTheSameInstance(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
         PageFinder::getInstance()->setPageUid(1);
 
         self::assertSame(
@@ -114,7 +116,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
     #[Test]
     public function getByNamespaceReturnsDataFromTypoScriptSetupFromManuallySetPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
         PageFinder::getInstance()->setPageUid(1);
 
         self::assertSame(
@@ -126,7 +128,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
     #[Test]
     public function getByNamespaceReturnsDataFromTypoScriptSetupFromBackEndPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
         $_GET['id'] = 1;
 
         PageFinder::getInstance()->forceSource(PageFinder::SOURCE_BACK_END);
@@ -144,7 +146,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
             self::markTestSkipped('This feature is only available in the testing framework for TYPO3 <= 12LTS.');
         }
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
 
         $this->testingFramework->createFakeFrontEnd(1);
         $pageFinder = PageFinder::getInstance();
@@ -168,7 +170,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
             self::markTestSkipped('This feature is only available in the testing framework for TYPO3 <= 12LTS.');
         }
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
 
         $this->testingFramework->createFakeFrontEnd(1);
         $pageFinder = PageFinder::getInstance();
@@ -184,7 +186,7 @@ final class ConfigurationRegistryTest extends FunctionalTestCase
     #[Test]
     public function getByNamespaceAfterSetReturnsManuallySetConfigurationEvenIfThereIsAPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ConfigurationRegistry/PageWithTemplate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageWithTemplate.csv');
         PageFinder::getInstance()->setPageUid(1);
 
         $configuration = new DummyConfiguration();
