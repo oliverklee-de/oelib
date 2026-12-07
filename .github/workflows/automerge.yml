@@ -3,11 +3,17 @@ name: automerge
 on:
   pull_request:
 
+permissions: { }
+
 jobs:
   automerge:
     name: Dependabot auto-merge
 
     runs-on: ubuntu-24.04
+
+    permissions:
+      contents: write # required to merge to the main branch
+      pull-requests: write # required to change the state of the PR
 
     if: ${{ github.actor == 'dependabot[bot]' }}
 
