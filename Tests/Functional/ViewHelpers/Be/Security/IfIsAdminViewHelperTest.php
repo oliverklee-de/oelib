@@ -31,7 +31,7 @@ final class IfIsAdminViewHelperTest extends FunctionalTestCase
     private function renderViewHelper(string $html): string
     {
         $view = new StandaloneView();
-        $view->setTemplateSource($this->embedInHtmlWithNamespace($html));
+        $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($this->embedInHtmlWithNamespace($html));
 
         return $view->render();
     }

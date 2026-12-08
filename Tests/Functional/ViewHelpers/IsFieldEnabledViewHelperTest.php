@@ -37,7 +37,7 @@ final class IsFieldEnabledViewHelperTest extends FunctionalTestCase
         $renderingContext->setVariableProvider($this->variableProvider);
         $view->setRenderingContext($renderingContext);
 
-        $view->setTemplateSource($this->embedInHtmlWithNamespace($html));
+        $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($this->embedInHtmlWithNamespace($html));
 
         return $view->render();
     }
