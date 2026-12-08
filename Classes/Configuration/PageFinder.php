@@ -77,7 +77,8 @@ class PageFinder
                 break;
             case self::SOURCE_FRONT_END:
                 $controller = $this->getFrontEndController();
-                $pageUid = $controller instanceof TypoScriptFrontendController ? (int)$controller->id : 0;
+                $pageUid = $controller instanceof TypoScriptFrontendController ? (int)$GLOBALS['TYPO3_REQUEST']
+                    ->getAttribute('frontend.page.information')->getId() : 0;
                 break;
             case self::SOURCE_BACK_END:
                 $pageUid = (int)($_GET['id'] ?? 0);
@@ -150,7 +151,9 @@ class PageFinder
     {
         $frontEndController = $this->getFrontEndController();
 
-        return $frontEndController instanceof TypoScriptFrontendController && $frontEndController->id > 0;
+        return $frontEndController instanceof TypoScriptFrontendController
+            && $GLOBALS['TYPO3_REQUEST']
+                ->getAttribute('frontend.page.information')->getId() > 0;
     }
 
     /**

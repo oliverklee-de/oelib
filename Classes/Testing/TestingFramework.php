@@ -100,7 +100,7 @@ final class TestingFramework
         $connection = $this->connectionPool->getConnectionForTable($table);
         $connection->insert($table, $dataToInsert);
 
-        $uid = (int)$connection->lastInsertId($table);
+        $uid = (int)$connection->lastInsertId();
         \assert($uid > 0);
 
         return $uid;
@@ -504,11 +504,9 @@ final class TestingFramework
         $frontEndController->set_no_cache('fake frontend', true);
         $rootlineUtility = GeneralUtility::makeInstance(RootlineUtility::class, $pageUid);
         $rootline = $rootlineUtility->get();
-        $frontEndController->rootLine = $rootline;
         $GLOBALS['TSFE'] = $frontEndController;
 
         $frontEndController->fe_user = $frontEndUser;
-        $frontEndController->id = $pageUid;
         if ((new Typo3Version())->getMajorVersion() <= 12) {
             $frontEndController->determineId($request);
         }
@@ -712,7 +710,7 @@ routes: {  }";
             );
         }
 
-        $frontEndUser = $this->getFrontEndController()->fe_user;
+        $frontEndUser = $GLOBALS['TYPO3_REQUEST']->getAttribute('frontend.user');
 
         $queryResult = $this->connectionPool
             ->getConnectionForTable('fe_users')
@@ -779,16 +777,6 @@ routes: {  }";
                 1_331_491_003,
             );
         }
-    }
-
-    /**
-     * Returns the current front-end instance.
-     *
-     * This method must only be called when there is a front-end instance.
-     */
-    private function getFrontEndController(): TypoScriptFrontendController
-    {
-        return $GLOBALS['TSFE'];
     }
 
     /**

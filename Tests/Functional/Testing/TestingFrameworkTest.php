@@ -991,7 +991,7 @@ final class TestingFrameworkTest extends FunctionalTestCase
 
         self::assertInstanceOf(
             FrontendUserAuthentication::class,
-            $this->getFrontEndController()->fe_user,
+            $GLOBALS['TYPO3_REQUEST']->getAttribute('frontend.user'),
         );
     }
 
@@ -1030,7 +1030,7 @@ final class TestingFrameworkTest extends FunctionalTestCase
         $pageUid = $this->subject->createFrontEndPage();
         $this->subject->createFakeFrontEnd($pageUid);
 
-        self::assertSame($pageUid, (int)$this->getFrontEndController()->id);
+        self::assertSame($pageUid, (int)$GLOBALS['TYPO3_REQUEST']->getAttribute('frontend.page.information')->getId());
     }
 
     #[Test]
@@ -1039,7 +1039,7 @@ final class TestingFrameworkTest extends FunctionalTestCase
         $pageUid = $this->subject->createFrontEndPage();
         $this->subject->createFakeFrontEnd($pageUid);
 
-        $rootline = $this->getFrontEndController()->rootLine;
+        $rootline = $GLOBALS['TYPO3_REQUEST']->getAttribute('frontend.page.information')->getRootLine();
         self::assertSame($pageUid, (int)$rootline[0]['uid']);
     }
 
