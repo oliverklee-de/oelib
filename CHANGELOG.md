@@ -9,7 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Use more native, specific type declarations (#2509, #2515)
+- Use more native, specific type declarations (#2509, #2515, #2517)
 
 ### Deprecated
 

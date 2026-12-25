@@ -27,9 +27,7 @@ final class TestingReadOnlyObjectWithPublicAccessors extends AbstractReadOnlyObj
     }
 
     /**
-     * Gets the value of the data item for the key $key.
-     *
-     * @return mixed the data for the key $key, will be null if the key has not been set yet
+     * @param non-empty-string $key
      */
     protected function get(string $key): mixed
     {
@@ -37,10 +35,6 @@ final class TestingReadOnlyObjectWithPublicAccessors extends AbstractReadOnlyObj
     }
 
     /**
-     * Checks that `$key` is not empty.
-     *
-     * @param string $key a key to check
-     *
      * @throws \InvalidArgumentException if $key is empty
      */
     public function checkForNonEmptyKey(string $key): void
