@@ -129,15 +129,16 @@ final class TestingFramework
     /**
      * Creates a front-end page on the given page, and provides it with the page UID as slug.
      *
+     * @param int<0, max> $parentUid
      * @param array<string, string|int>|null $data
      *
      * @return positive-int the UID of the new page
      */
-    public function createFrontEndPage(int $parentPageUid = 0, ?array $data = null): int
+    public function createFrontEndPage(int $parentUid = 0, ?array $data = null): int
     {
         $data ??= [];
         $hasSlug = \array_key_exists('slug', $data);
-        $uid = $this->createGeneralPageRecord(1, $parentPageUid, $data);
+        $uid = $this->createGeneralPageRecord(1, $parentUid, $data);
         if (!$hasSlug) {
             $this->changeRecord('pages', $uid, ['slug' => '/' . $uid]);
         }
@@ -146,28 +147,21 @@ final class TestingFramework
     }
 
     /**
-     * Creates a system folder on the page with the UID given by the first
-     * parameter $parentId.
-     *
-     * @param int $parentId
-     *        UID of the page on which the system folder should be created
+     * @param int<0, max> $parentUid
      *
      * @return positive-int the UID of the new system folder
      */
-    public function createSystemFolder(int $parentId = 0): int
+    public function createSystemFolder(int $parentUid = 0): int
     {
-        return $this->createGeneralPageRecord(254, $parentId, []);
+        return $this->createGeneralPageRecord(254, $parentUid, []);
     }
 
     /**
      * Creates a page record with the document type given by the first parameter
      * $documentType.
      *
-     * The record will be created on the page with the UID given by the second
-     * parameter $parentId.
-     *
      * @param positive-int $documentType document type of the record to create
-     * @param int $parentId UID of the page on which the record should be created
+     * @param int<0, max> $parentUid
      * @param array<string, string|int|bool> $recordData data to save in the record, may be empty,
      *        but must not contain the keys "uid", "pid" or "doktype"
      *
@@ -175,7 +169,7 @@ final class TestingFramework
      *
      * @throws \InvalidArgumentException
      */
-    private function createGeneralPageRecord(int $documentType, int $parentId, array $recordData): int
+    private function createGeneralPageRecord(int $documentType, int $parentUid, array $recordData): int
     {
         if (isset($recordData['uid'])) {
             throw new \InvalidArgumentException('The column "uid" must not be set in $recordData.', 1_331_489_697);
@@ -190,7 +184,7 @@ final class TestingFramework
         }
 
         $completeRecordData = $recordData;
-        $completeRecordData['pid'] = $parentId;
+        $completeRecordData['pid'] = $parentUid;
         $completeRecordData['doktype'] = $documentType;
 
         return $this->createRecordWithoutTableNameChecks('pages', $completeRecordData);
