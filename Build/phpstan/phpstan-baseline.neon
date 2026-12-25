@@ -181,12 +181,6 @@ parameters:
 			path: ../../Classes/Mapper/AbstractDataMapper.php
 
 		-
-			rawMessage: 'Method TYPO3\CMS\Core\Database\Connection::lastInsertId() invoked with 1 parameter, 0 required.'
-			identifier: arguments.count
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
 			rawMessage: 'Parameter #1 $data of method OliverKlee\Oelib\Mapper\AbstractDataMapper<M of OliverKlee\Oelib\Model\AbstractModel>::createRelations() expects array<string, int|string>, array<string, bool|float|int|string|null> given.'
 			identifier: argument.type
 			count: 1
@@ -513,7 +507,7 @@ parameters:
 		-
 			rawMessage: 'Method TYPO3\CMS\Core\Database\Connection::lastInsertId() invoked with 1 parameter, 0 required.'
 			identifier: arguments.count
-			count: 161
+			count: 1
 			path: ../../Tests/Functional/Mapper/AbstractDataMapperTest.php
 
 		-
@@ -533,12 +527,6 @@ parameters:
 			identifier: phpunit.assertEquals
 			count: 1
 			path: ../../Tests/Functional/Mapper/AbstractDataMapperTest.php
-
-		-
-			rawMessage: 'Method TYPO3\CMS\Core\Database\Connection::lastInsertId() invoked with 1 parameter, 0 required.'
-			identifier: arguments.count
-			count: 1
-			path: ../../Tests/Functional/Model/AbstractModelTest.php
 
 		-
 			rawMessage: Access to an undefined property TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController::$fe_user.
