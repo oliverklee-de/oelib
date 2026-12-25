@@ -70,9 +70,8 @@ final class DummyConfiguration extends AbstractObjectWithPublicAccessors impleme
      * Use `setData` if you want to set all data in one step.
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|object|null $value the data for the given key
      */
-    protected function set(string $key, $value): void
+    protected function set(string $key, string|int|float|bool|object|null $value): void
     {
         $this->data[$key] = $value;
     }

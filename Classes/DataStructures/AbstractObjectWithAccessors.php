@@ -14,17 +14,15 @@ abstract class AbstractObjectWithAccessors extends AbstractReadOnlyObjectWithAcc
      * Sets the value of the data item for the given key.
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|object|null $value the data for the given key
      */
-    abstract protected function set(string $key, $value): void;
+    abstract protected function set(string $key, string|int|float|bool|object|null $value): void;
 
     /**
      * Sets a value for the given key (and converts it to a string).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    protected function setAsString(string $key, $value): void
+    protected function setAsString(string $key, string|int|float|bool|null $value): void
     {
         $this->checkForNonEmptyKey($key);
 
@@ -35,9 +33,8 @@ abstract class AbstractObjectWithAccessors extends AbstractReadOnlyObjectWithAcc
      * Sets a value for the given key (and converts it to an integer).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    protected function setAsInteger(string $key, $value): void
+    protected function setAsInteger(string $key, string|int|float|bool|null $value): void
     {
         $this->checkForNonEmptyKey($key);
 
@@ -67,9 +64,8 @@ abstract class AbstractObjectWithAccessors extends AbstractReadOnlyObjectWithAcc
      * Sets a value for the given key (and converts it to a boolean).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    protected function setAsBoolean(string $key, $value): void
+    protected function setAsBoolean(string $key, string|int|float|bool|null $value): void
     {
         $this->checkForNonEmptyKey($key);
 
@@ -80,9 +76,8 @@ abstract class AbstractObjectWithAccessors extends AbstractReadOnlyObjectWithAcc
      * Sets a value for the given key (and converts it to a float).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    protected function setAsFloat(string $key, $value): void
+    protected function setAsFloat(string $key, string|int|float|bool|null $value): void
     {
         $this->checkForNonEmptyKey($key);
 
