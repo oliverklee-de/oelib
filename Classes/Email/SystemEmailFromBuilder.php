@@ -27,7 +27,7 @@ class SystemEmailFromBuilder
     }
 
     /**
-     * @return array<mixed>
+     * @return array<string, mixed>
      */
     protected function getEmailConfiguration(): array
     {

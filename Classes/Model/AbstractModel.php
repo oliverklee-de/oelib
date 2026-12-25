@@ -173,7 +173,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
      *
      * This function may only be called by the mapper.
      *
-     * @return array<string, string|int|float|bool|object|null> $data the model data, might be empty
+     * @return array<non-empty-string, string|int|float|bool|object|null> the model data, might be empty
      */
     public function getData(): array
     {
