@@ -18,6 +18,9 @@ final class TestingChildMapper extends AbstractDataMapper
 
     protected $modelClassName = TestingChildModel::class;
 
+    /**
+     * @var array<non-empty-string, class-string<AbstractDataMapper<*>>>
+     */
     protected $relations = [
         'parent' => TestingMapper::class,
         'tx_oelib_parent2' => TestingMapper::class,

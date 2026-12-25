@@ -147,13 +147,7 @@ parameters:
 		-
 			rawMessage: Cannot cast mixed to int.
 			identifier: cast.int
-			count: 7
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: Cannot cast mixed to string.
-			identifier: cast.string
-			count: 1
+			count: 2
 			path: ../../Classes/Mapper/AbstractDataMapper.php
 
 		-
@@ -163,64 +157,10 @@ parameters:
 			path: ../../Classes/Mapper/AbstractDataMapper.php
 
 		-
-			rawMessage: 'Method OliverKlee\Oelib\Mapper\AbstractDataMapper::saveManyToManyAndCommaSeparatedRelatedModels() has parameter $mapper with generic class OliverKlee\Oelib\Mapper\AbstractDataMapper but does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Method OliverKlee\Oelib\Mapper\AbstractDataMapper::saveManyToOneRelatedModels() has parameter $mapper with generic class OliverKlee\Oelib\Mapper\AbstractDataMapper but does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
 			rawMessage: 'Method TYPO3\CMS\Core\Database\Connection::lastInsertId() invoked with 1 parameter, 0 required.'
 			identifier: arguments.count
 			count: 1
 			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Parameter #1 $data of method OliverKlee\Oelib\Mapper\AbstractDataMapper<M of OliverKlee\Oelib\Model\AbstractModel>::createRelations() expects array<string, int|string>, array<string, bool|float|int|string|null> given.'
-			identifier: argument.type
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Parameter #1 $data of method OliverKlee\Oelib\Model\AbstractModel::setData() expects array<non-empty-string, bool|float|int|object|string|null>, array<string, int|string> given.'
-			identifier: argument.type
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Parameter #1 $dataOfModels of method OliverKlee\Oelib\Mapper\AbstractDataMapper<M of OliverKlee\Oelib\Model\AbstractModel>::getListOfModels() expects array<array<string, bool|float|int|string|null>>, list<array<string, mixed>> given.'
-			identifier: argument.type
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Parameter &$data by-ref type of method OliverKlee\Oelib\Mapper\AbstractDataMapper::createRelations() expects array<string, int|string>, array<string, mixed> given.'
-			identifier: parameterByRef.type
-			count: 4
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Property OliverKlee\Oelib\Mapper\AbstractDataMapper::$relations with generic class OliverKlee\Oelib\Mapper\AbstractDataMapper does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Classes/Mapper/AbstractDataMapper.php
-
-		-
-			rawMessage: 'Property OliverKlee\Oelib\Mapper\MapperRegistry::$mappers with generic class OliverKlee\Oelib\Mapper\AbstractDataMapper does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Classes/Mapper/MapperRegistry.php
-
-		-
-			rawMessage: 'Strict comparison using === between class-string<M of OliverKlee\Oelib\Mapper\AbstractDataMapper (method OliverKlee\Oelib\Mapper\MapperRegistry::getByClassName(), argument)> and '''' will always evaluate to false.'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: ../../Classes/Mapper/MapperRegistry.php
 
 		-
 			rawMessage: Cannot cast mixed to int.
@@ -511,12 +451,6 @@ parameters:
 			path: ../../Tests/Functional/Mapper/AbstractDataMapperTest.php
 
 		-
-			rawMessage: 'Parameter #1 $data of method OliverKlee\Oelib\Model\AbstractModel::setData() expects array<non-empty-string, bool|float|int|object|string|null>, array<string, int|string> given.'
-			identifier: argument.type
-			count: 7
-			path: ../../Tests/Functional/Mapper/AbstractDataMapperTest.php
-
-		-
 			rawMessage: 'You should use assertSame() instead of assertEquals(), because both values are scalars of the same type'
 			identifier: phpunit.assertEquals
 			count: 1
@@ -767,24 +701,6 @@ parameters:
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 8
 			path: ../../Tests/Unit/Email/SystemEmailFromBuilderTest.php
-
-		-
-			rawMessage: 'Class OliverKlee\Oelib\Tests\Unit\Mapper\Fixtures\ModelLessTestingMapper extends generic class OliverKlee\Oelib\Mapper\AbstractDataMapper but does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Tests/Unit/Mapper/Fixtures/ModelLessTestingMapper.php
-
-		-
-			rawMessage: 'Property OliverKlee\Oelib\Tests\Unit\Mapper\Fixtures\TestingChildMapper::$relations with generic class OliverKlee\Oelib\Mapper\AbstractDataMapper does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Tests/Unit/Mapper/Fixtures/TestingChildMapper.php
-
-		-
-			rawMessage: 'Property OliverKlee\Oelib\Tests\Unit\Mapper\Fixtures\TestingMapper::$relations with generic class OliverKlee\Oelib\Mapper\AbstractDataMapper does not specify its types: M'
-			identifier: missingType.generics
-			count: 1
-			path: ../../Tests/Unit/Mapper/Fixtures/TestingMapper.php
 
 		-
 			rawMessage: Expression "clone $this->subject" on a separate line does not do anything.

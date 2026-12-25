@@ -19,7 +19,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * @template M of AbstractModel
  *
  * @phpstan-type DatabaseColumn string|int|float|bool|null
- * @phpstan-type DatabaseRow array<string, DatabaseColumn>
+ * @phpstan-type DatabaseRow array<non-empty-string, DatabaseColumn>
+ * @phpstan-type ModelData array<non-empty-string, bool|float|int|object|string|null>
  */
 abstract class AbstractDataMapper
 {
@@ -50,7 +51,7 @@ abstract class AbstractDataMapper
     private array $uidsOfMemoryOnlyDummyModels = [];
 
     /**
-     * @var array<non-empty-string, class-string<AbstractDataMapper>>
+     * @var array<non-empty-string, class-string<AbstractDataMapper<*>>>
      *      the (possible) relations of the created models in the format DB column name => mapper name
      */
     protected $relations = [];
@@ -276,7 +277,8 @@ abstract class AbstractDataMapper
      * Processes a model's data and creates any relations that are hidden within
      * it using foreign key mapping.
      *
-     * @param array<string, string|int> $data the model data to process, might be modified
+     * @param DatabaseRow $data the model data to process, might be modified
+     * @param-out ModelData $data
      * @param M $model the model to create the relations for
      */
     protected function createRelations(array &$data, AbstractModel $model): void
@@ -376,7 +378,8 @@ abstract class AbstractDataMapper
     /**
      * Creates an 1:n relation using foreign field mapping.
      *
-     * @param array<string, mixed> $data the model data to process, will be modified
+     * @param ModelData $data the model data to process, will be modified
+     * @param-out ModelData $data
      * @param non-empty-string $key the key of the data item for which the relation should be created
      * @param M $model the model to create the relation for
      *
@@ -386,7 +389,9 @@ abstract class AbstractDataMapper
     {
         $modelData = [];
 
-        $dataItem = (int)($data[$key] ?? 0);
+        /** @var DatabaseColumn|null $relationData */
+        $relationData = $data[$key] ?? null;
+        $dataItem = (int)($relationData ?? 0);
         if ($dataItem > 0) {
             if ($this->isModelAMemoryOnlyDummy($model)) {
                 throw new \InvalidArgumentException(
@@ -411,9 +416,11 @@ abstract class AbstractDataMapper
             }
 
             $orderBy = $sortingField !== '' ? [$sortingField => 'ASC'] : [];
+            /** @var DatabaseColumn|null $uidData */
+            $uidData = $data['uid'] ?? null;
             $queryResult = $this
                 ->getConnectionForTable($foreignTable)
-                ->select(['*'], $foreignTable, [$foreignField => (int)($data['uid'] ?? 0)], [], $orderBy);
+                ->select(['*'], $foreignTable, [$foreignField => (int)($uidData ?? 0)], [], $orderBy);
             /** @var DatabaseRow[] $modelData */
             $modelData = $queryResult->fetchAllAssociative();
         }
@@ -428,12 +435,15 @@ abstract class AbstractDataMapper
     /**
      * Creates an n:1 relation using foreign key mapping.
      *
-     * @param array<string, mixed> $data the model data to process, will be modified
+     * @param ModelData $data the model data to process, will be modified
+     * @param-out ModelData $data
      * @param non-empty-string $key the key of the data item for which the relation should be created
      */
     private function createManyToOneRelation(array &$data, string $key): void
     {
-        $uid = (int)($data[$key] ?? 0);
+        /** @var DatabaseColumn|null $relationData */
+        $relationData = $data[$key] ?? null;
+        $uid = (int)($relationData ?? 0);
 
         $data[$key] = $uid > 0 ? $this->getRelationMapperByKey($key)->find($uid) : null;
     }
@@ -441,7 +451,8 @@ abstract class AbstractDataMapper
     /**
      * Creates an n:1 relation using a comma-separated list of UIDs.
      *
-     * @param array<string, mixed> $data the model data to process, will be modified
+     * @param ModelData $data the model data to process, will be modified
+     * @param-out ModelData $data
      * @param non-empty-string $key the key of the data item for which the relation should be created
      * @param M $model the model to create the relation for
      */
@@ -450,7 +461,9 @@ abstract class AbstractDataMapper
         $list = new Collection();
         $list->setParentModel($model);
 
-        $uidList = \trim((string)($data[$key] ?? ''));
+        /** @var DatabaseColumn|null $relationData */
+        $relationData = $data[$key] ?? null;
+        $uidList = \trim((string)($relationData ?? ''));
         if ($uidList !== '') {
             $mapper = $this->getRelationMapperByKey($key);
             foreach (GeneralUtility::intExplode(',', $uidList, true) as $uid) {
@@ -472,7 +485,8 @@ abstract class AbstractDataMapper
      * Note: This doesn't work for the reverse direction of bidirectional
      * relations yet.
      *
-     * @param array<string, mixed> $data the model data to process, will be modified
+     * @param ModelData $data the model data to process, will be modified
+     * @param-out ModelData $data
      * @param non-empty-string $key the key of the data item for which the relation should be created
      * @param M $model the model to create the relation for
      */
@@ -481,7 +495,9 @@ abstract class AbstractDataMapper
         $list = new Collection();
         $list->setParentModel($model);
 
-        $dataItem = (int)($data[$key] ?? 0);
+        /** @var DatabaseColumn|null $relationData */
+        $relationData = $data[$key] ?? null;
+        $dataItem = (int)($relationData ?? 0);
         if ($dataItem > 0) {
             $mapper = $this->getRelationMapperByKey($key);
             $relationConfiguration = $this->getRelationConfigurationFromTca($key);
@@ -490,7 +506,9 @@ abstract class AbstractDataMapper
                 throw new \UnexpectedValueException('MM relation information missing.', 1_646_236_363);
             }
 
-            $rightUid = (int)($data['uid'] ?? 0);
+            /** @var DatabaseColumn|null $uidData */
+            $uidData = $data['uid'] ?? null;
+            $rightUid = (int)($uidData ?? 0);
             if (isset($relationConfiguration['MM_opposite_field'])) {
                 $leftColumn = 'uid_local';
                 $rightColumn = 'uid_foreign';
@@ -631,7 +649,7 @@ abstract class AbstractDataMapper
      * Important: As this model's UID has nothing to do with the real UIDs in
      * the database, this model must not be saved.
      *
-     * @param array<string, string|int> $data the data as it would come from the database, may be empty
+     * @param DatabaseRow $data the data as it would come from the database, may be empty
      *
      * @return M a new model loaded with $data
      */
@@ -752,7 +770,7 @@ abstract class AbstractDataMapper
      * Saves the related model of an n:1-relation.
      *
      * @param AbstractModel $model the model to save
-     * @param AbstractDataMapper $mapper the mapper to use for saving
+     * @param AbstractDataMapper<AbstractModel> $mapper the mapper to use for saving
      *
      * @deprecated #1678 will be removed in version 8.0
      */
@@ -765,7 +783,7 @@ abstract class AbstractDataMapper
      * Saves the related models of a comma-separated and a regular m:n relation.
      *
      * @param Collection<AbstractModel> $list the list of models to save
-     * @param AbstractDataMapper $mapper the mapper to use for saving
+     * @param AbstractDataMapper<AbstractModel> $mapper the mapper to use for saving
      *
      * @deprecated #1678 will be removed in version 8.0
      */
@@ -1148,6 +1166,7 @@ abstract class AbstractDataMapper
             );
         }
 
+        /** @var DatabaseRow[] $modelData */
         $modelData = $query->executeQuery()->fetchAllAssociative();
 
         return $this->getListOfModels($modelData);
@@ -1219,6 +1238,9 @@ abstract class AbstractDataMapper
     {
         $mapperRegistry = GeneralUtility::makeInstance(MapperRegistry::class);
 
-        return $mapperRegistry->getByClassName($this->relations[$key]);
+        /** @var AbstractDataMapper<AbstractModel> $mapper */
+        $mapper = $mapperRegistry->getByClassName($this->relations[$key]);
+
+        return $mapper;
     }
 }
