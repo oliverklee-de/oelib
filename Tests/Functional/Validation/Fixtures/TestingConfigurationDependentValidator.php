@@ -17,8 +17,11 @@ final class TestingConfigurationDependentValidator extends AbstractConfiguration
         return TestingValidatableModel::class;
     }
 
+    /**
+     * @param non-empty-string $field
+     */
     protected function isFieldFilledIn(string $field, AbstractEntity $model): bool
     {
-        return $field === 'title' ? $model->getTitle() !== '' : true;
+        return ($field === 'title') ? ($model->getTitle() !== '') : true;
     }
 }
