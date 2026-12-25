@@ -147,11 +147,6 @@ class PageFinder
         return ($frontEndController instanceof TypoScriptFrontendController) && ($frontEndController->id > 0);
     }
 
-    /**
-     * Checks whether a back-end page UID has been set.
-     *
-     * @return bool TRUE if a back-end page UID has been set, FALSE otherwise
-     */
     private function hasBackEnd(): bool
     {
         return (int)($_GET['id'] ?? 0) > 0;

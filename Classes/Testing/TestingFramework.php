@@ -669,12 +669,6 @@ routes: {  }";
         $this->hasFakeFrontEnd = false;
     }
 
-    /**
-     * Returns whether this testing framework instance has a fake front end.
-     *
-     * @return bool TRUE if this instance has a fake front end, FALSE
-     *                 otherwise
-     */
     private function hasFakeFrontEnd(): bool
     {
         return $this->hasFakeFrontEnd;
