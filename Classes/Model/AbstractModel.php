@@ -240,9 +240,8 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
      * Sets the value of the data item for the given key.
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|object|null $value the data for the given key
      */
-    protected function set(string $key, $value): void
+    protected function set(string $key, string|int|float|bool|object|null $value): void
     {
         if ($key === 'deleted') {
             throw new \InvalidArgumentException(
@@ -266,14 +265,13 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
      *
      * Before this function may be called, `setData()` or `set()` must have been called once.
      *
-     * @param non-empty-string $key
+     * The value will be an empty string if the key has not been set yet.
      *
-     * @return string|int|float|bool|object|null the data for the given key,
-     *         will be an empty string if the key has not been set yet
+     * @param non-empty-string $key
      *
      * @throws NotFoundException if this model is dead
      */
-    protected function get(string $key): mixed
+    protected function get(string $key): string|int|float|bool|object|null
     {
         if ($key === 'uid') {
             throw new \InvalidArgumentException(

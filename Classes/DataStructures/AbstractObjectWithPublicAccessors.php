@@ -33,9 +33,8 @@ abstract class AbstractObjectWithPublicAccessors extends AbstractObjectWithAcces
      * Sets a value for the given key (and converts it to a string).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    public function setAsString(string $key, $value): void
+    public function setAsString(string $key, string|int|float|bool|null $value): void
     {
         parent::setAsString($key, $value);
     }
@@ -64,9 +63,8 @@ abstract class AbstractObjectWithPublicAccessors extends AbstractObjectWithAcces
      * Sets a value for the given key (and converts it to an integer).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    public function setAsInteger(string $key, $value): void
+    public function setAsInteger(string $key, string|int|float|bool|null $value): void
     {
         parent::setAsInteger($key, $value);
     }
@@ -156,9 +154,8 @@ abstract class AbstractObjectWithPublicAccessors extends AbstractObjectWithAcces
      * Sets a value for the given key (and converts it to a boolean).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    public function setAsBoolean(string $key, $value): void
+    public function setAsBoolean(string $key, string|int|float|bool|null $value): void
     {
         parent::setAsBoolean($key, $value);
     }
@@ -187,9 +184,8 @@ abstract class AbstractObjectWithPublicAccessors extends AbstractObjectWithAcces
      * Sets a value for the given key (and converts it to a float).
      *
      * @param non-empty-string $key
-     * @param string|int|float|bool|null $value the value to set, may be empty
      */
-    public function setAsFloat(string $key, $value): void
+    public function setAsFloat(string $key, string|int|float|bool|null $value): void
     {
         parent::setAsFloat($key, $value);
     }

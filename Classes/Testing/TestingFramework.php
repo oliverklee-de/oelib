@@ -217,9 +217,9 @@ final class TestingFramework
     /**
      * Creates a FE user record.
      *
-     * @param string|int $frontEndUserGroups
-     *        comma-separated list of UIDs of the user groups to which the new user belongs, each must be > 0,
-     *        may contain spaces, if empty a new FE user group will be created
+     * The front-end user groups may be provided as a comma-separated list of UIDs, each of which must be > 0.
+     * The list may contain spaces; if empty, a new front-end user group will be created.
+     *
      * @param array<string, string|int|bool> $recordData data to save, may be empty,
      *        but must not contain the keys "uid" or "usergroup"
      *
@@ -227,7 +227,7 @@ final class TestingFramework
      *
      * @throws \InvalidArgumentException
      */
-    public function createFrontEndUser($frontEndUserGroups = '', array $recordData = []): int
+    public function createFrontEndUser(string|int $frontEndUserGroups = '', array $recordData = []): int
     {
         $frontEndUserGroupsWithoutSpaces = str_replace(' ', '', (string)$frontEndUserGroups);
 
@@ -263,14 +263,15 @@ final class TestingFramework
     /**
      * Creates and logs in an FE user.
      *
-     * @param string|int $frontEndUserGroups comma-separated list of UIDs of the user groups to which the user belongs,
-     *        each must be > 0, may contain spaces; if empty a new front-end user group is created
+     * The front-end user groups may be provided as a comma-separated list of UIDs, each of which must be > 0.
+     * The list may contain spaces; if empty, a new front-end user group will be created.
+     *
      * @param array<string, string|int|bool> $recordData data to save, may be empty,
      *        but must not contain the keys "uid" or "usergroup"
      *
      * @return positive-int the UID of the new FE user
      */
-    public function createAndLoginFrontEndUser($frontEndUserGroups = '', array $recordData = []): int
+    public function createAndLoginFrontEndUser(string|int $frontEndUserGroups = '', array $recordData = []): int
     {
         $frontEndUserUid = $this->createFrontEndUser($frontEndUserGroups, $recordData);
 
