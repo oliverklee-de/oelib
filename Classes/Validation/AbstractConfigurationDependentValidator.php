@@ -12,8 +12,8 @@ use TYPO3\CMS\Extbase\Validation\Validator\AbstractValidator;
 /**
  * Checks that the fields that are configured to be required are filled in.
  *
- * The subclasses need to configure the class name of the model to be validated in the generics and in
- * `$this->getModelClassName()`, change `$this->$configurationKey` (if needed) and implement `isFieldFilledIn()`.
+ * The subclasses need to configure the class name of the model to be validated in the generics.
+ * Also implement `getModelClassName()` and `isFieldFilledIn()`.
  *
  * The code of `isFieldFilledIn()` could look like this:
  *
@@ -36,12 +36,7 @@ use TYPO3\CMS\Extbase\Validation\Validator\AbstractValidator;
  */
 abstract class AbstractConfigurationDependentValidator extends AbstractValidator
 {
-    /**
-     * the name of the configuration variable with the required model fields
-     *
-     * @var non-empty-string
-     */
-    protected $configurationKey = 'requiredFields';
+    private const CONFIGURATION_KEY = 'requiredFields';
 
     /**
      * @var bool
@@ -58,7 +53,7 @@ abstract class AbstractConfigurationDependentValidator extends AbstractValidator
      */
     public function setSettings(array $settings): void
     {
-        $requiredFieldsSetting = $settings[$this->configurationKey] ?? '';
+        $requiredFieldsSetting = $settings[self::CONFIGURATION_KEY] ?? '';
         $this->requiredFields = GeneralUtility::trimExplode(',', $requiredFieldsSetting, true);
     }
 
@@ -84,6 +79,7 @@ abstract class AbstractConfigurationDependentValidator extends AbstractValidator
     abstract protected function getModelClassName(): string;
 
     /**
+     * @param non-empty-string $field
      * @param M $model
      */
     abstract protected function isFieldFilledIn(string $field, AbstractEntity $model): bool;
