@@ -18,7 +18,7 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
     private ?\DOMXPath $xPath = null;
 
     /**
-     * @var array<string, mixed>|null
+     * @var array<array-key, mixed>|null
      */
     private ?array $data = null;
 
@@ -32,6 +32,9 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
         }
     }
 
+    /**
+     * @param non-empty-string $flexFormsXml
+     */
     private function parseXmlIntoDocument(string $flexFormsXml): void
     {
         $document = new \DOMDocument();
@@ -72,7 +75,7 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
 
     private function getFromXml(string $key): ?string
     {
-        if (!$this->xPath instanceof \DOMXPath) {
+        if (!($this->xPath instanceof \DOMXPath)) {
             throw new \BadMethodCallException('$this->xPath is not initialized.', 1_645_719_281);
         }
 
@@ -88,7 +91,7 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
     }
 
     /**
-     * @param array<array-key, array<string|int, mixed>|int|string> $haystack
+     * @param array<mixed> $haystack
      */
     private function getFromArray(array $haystack, string $needleKey): ?string
     {
