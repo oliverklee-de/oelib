@@ -14,14 +14,14 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 class MapperRegistry
 {
     /**
-     * @var array<class-string, AbstractDataMapper> already created mappers (by class name)
+     * @var array<class-string<AbstractDataMapper<*>>, AbstractDataMapper<*>> already created mappers (by class name)
      */
     private array $mappers = [];
 
     /**
      * Retrieves a dataMapper by class name.
      *
-     * @template M of AbstractDataMapper
+     * @template M of AbstractDataMapper<*>
      *
      * @param class-string<M> $className the name of an existing mapper class
      *
@@ -31,6 +31,7 @@ class MapperRegistry
      */
     public function getByClassName(string $className): AbstractDataMapper
     {
+        // @phpstan-ignore-next-line We are explicitly testing for a contract violation here.
         if ($className === '') {
             throw new \InvalidArgumentException('$className must not be empty.', 1_331_488_868);
         }
@@ -58,7 +59,7 @@ class MapperRegistry
      *
      * This function is to be used for testing purposes only.
      *
-     * @template M of AbstractDataMapper
+     * @template M of AbstractDataMapper<*>
      *
      * @param class-string<M> $className the class name of the mapper to set
      * @param M $mapper the mapper to set, must be an instance of `$className`

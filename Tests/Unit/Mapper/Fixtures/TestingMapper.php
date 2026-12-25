@@ -21,6 +21,9 @@ final class TestingMapper extends AbstractDataMapper
 
     protected $modelClassName = TestingModel::class;
 
+    /**
+     * @var array<non-empty-string, class-string<AbstractDataMapper<*>>>
+     */
     protected $relations = [
         'friend' => TestingMapper::class,
         'owner' => FrontEndUserMapper::class,
