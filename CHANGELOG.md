@@ -9,6 +9,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Switch to native union and intersection types (#2509)
+
 ### Deprecated
 
 ### Removed
