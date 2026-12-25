@@ -22,8 +22,6 @@ abstract class AbstractReadOnlyObjectWithAccessors
     /**
      * Checks that `$key` is not empty.
      *
-     * @param string $key the key to check
-     *
      * @throws \InvalidArgumentException if $key is empty
      */
     protected function checkForNonEmptyKey(string $key): void

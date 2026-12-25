@@ -76,8 +76,6 @@ class Template
      *
      * Example: The subpart `###MY_SUBPART###` will be stored with the array key
      * 'MY_SUBPART'.
-     *
-     * @param string $templateCode the content of the HTML template
      */
     public function processTemplate(string $templateCode): void
     {
@@ -89,8 +87,6 @@ class Template
     /**
      * Recursively extracts all subparts from $templateCode and writes them to
      * `$this->subparts`.
-     *
-     * @param string $templateCode the template code to process, may be empty
      */
     private function extractSubparts(string $templateCode): void
     {
@@ -225,8 +221,6 @@ class Template
      * @param string $markerPrefix prefix to the marker name for setting
      *        (may be empty, case-insensitive, will get uppercased)
      *
-     * @return bool TRUE if the marker content has been set, FALSE otherwise
-     *
      * @see setMarkerIfNotEmpty
      */
     public function setMarkerIfNotZero(string $markerName, mixed $content, string $markerPrefix = ''): bool
@@ -249,8 +243,6 @@ class Template
      * @param string $markerPrefix prefix to the marker name for setting
      *        (may be empty, case-insensitive, will get uppercased)
      *
-     * @return bool TRUE if the marker content has been set, FALSE otherwise
-     *
      * @see setMarkerIfNotZero
      */
     public function setMarkerIfNotEmpty(string $markerName, mixed $content, string $markerPrefix = ''): bool
@@ -269,8 +261,6 @@ class Template
      * Note: If the subpart to check does not exist, this function will return FALSE.
      *
      * @param string $subpartName name of the subpart to check (without the ###)
-     *
-     * @return bool TRUE if the subpart is visible, FALSE otherwise
      */
     public function isSubpartVisible(string $subpartName): bool
     {
@@ -410,8 +400,6 @@ class Template
      * @param string $markerPrefix prefix to the marker name for setting (may be empty, case-insensitive)
      * @param string $wrapperPrefix prefix to the subpart name for hiding (may be empty, case-insensitive)
      *
-     * @return bool TRUE if the marker content has been set, FALSE if the subpart has been hidden
-     *
      * @see setMarkerContent
      * @see hideSubparts
      */
@@ -482,9 +470,6 @@ class Template
      * @param string $wrapperPrefix prefix to the subpart name for hiding
      *        (may be empty, case-insensitive, will get uppercased)
      *
-     * @return bool TRUE if the marker content has been set, FALSE if
-     *                 the subpart has been hidden
-     *
      * @see setOrDeleteMarker
      * @see setOrDeleteMarkerIfNotZero
      * @see setMarkerContent
@@ -518,7 +503,6 @@ class Template
      * "###ONE###".
      *
      * @param non-empty-string $markerName the name of the marker
-     * @param string $prefix an optional prefix, may be empty
      *
      * @return non-empty-string the created marker name (including the hashes)
      */
@@ -538,7 +522,6 @@ class Template
      * "ONE".
      *
      * @param non-empty-string $markerName the name of the marker
-     * @param string $prefix an optional prefix, may be empty
      *
      * @return uppercase-string the created marker name (without the hashes)
      */
@@ -552,11 +535,6 @@ class Template
         return \strtoupper($prefix . trim($markerName));
     }
 
-    /**
-     * Renders the complete template.
-     *
-     * @return string the rendered template, might be empty
-     */
     public function render(): string
     {
         return $this->replaceMarkersAndSubparts($this->templateCode);
@@ -572,8 +550,6 @@ class Template
      *
      * @param string $subpartKey key of an existing subpart, for example 'LIST_ITEM' (without the ###),
      *        or an empty string to use the complete HTML template
-     *
-     * @return string the subpart content or an empty string if the subpart is hidden or the subpart name is missing
      *
      * @throws \InvalidArgumentException if $subpartKey is not valid
      * @throws NotFoundException if there is no subpart with the provided name
@@ -606,10 +582,6 @@ class Template
 
     /**
      * Recursively replaces all subparts and markers in $templateCode.
-     *
-     * @param string $templateCode the template, may be empty
-     *
-     * @return string the template with all subparts and markers replaced
      */
     protected function replaceMarkersAndSubparts(string $templateCode): string
     {
@@ -618,10 +590,6 @@ class Template
 
     /**
      * Recursively replaces subparts with their contents.
-     *
-     * @param string $templateCode the template, may be empty
-     *
-     * @return string the template with the subparts replaced
      */
     protected function replaceSubparts(string $templateCode): string
     {
@@ -635,10 +603,6 @@ class Template
 
     /**
      * Replaces all markers with their contents.
-     *
-     * @param string $templateCode the template, may be empty
-     *
-     * @return string the template with the markers replaced
      */
     protected function replaceMarkers(string $templateCode): string
     {
@@ -654,10 +618,6 @@ class Template
      * start with a lowercase or uppercase letter ranging from A to Z. It must
      * not end with an underscore. In addition, it must be prefixed and suffixed
      * with ###.
-     *
-     * @param string $markerName marker name to check (with the hashes), may be empty
-     *
-     * @return bool TRUE if the marker name is valid, FALSE otherwise
      */
     private function isMarkerNameValidWithHashes(string $markerName): bool
     {
@@ -673,10 +633,6 @@ class Template
      * and lowercase letters ranging A to Z, digits and underscores. It must
      * start with a lowercase or uppercase letter ranging from A to Z. It must
      * not end with an underscore.
-     *
-     * @param string $markerName marker name to check (without the hashes), may be empty
-     *
-     * @return bool TRUE if the marker name is valid, FALSE otherwise
      */
     private function isMarkerNameValidWithoutHashes(string $markerName): bool
     {

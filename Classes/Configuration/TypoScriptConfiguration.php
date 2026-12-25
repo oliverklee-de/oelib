@@ -56,11 +56,7 @@ class TypoScriptConfiguration extends AbstractReadOnlyObjectWithPublicAccessors 
     }
 
     /**
-     * Checks whether a data item with a certain key exists.
-     *
      * @param non-empty-string $key
-     *
-     * @return bool whether a data item with the key $key exists
      */
     protected function existsKey(string $key): bool
     {
@@ -71,8 +67,6 @@ class TypoScriptConfiguration extends AbstractReadOnlyObjectWithPublicAccessors 
      * Returns the array keys of the data item for the given key.
      *
      * If `$key` is an empty string, the array keys of `$this->data` are returned.
-     *
-     * @param string $key the key of the data item to get the array keys for, may be empty
      *
      * @return list<string|int> the array keys of the data item for the given key, may be empty
      */

@@ -64,11 +64,6 @@ class Collection extends \SplObjectStorage
         $this->markAsDirty();
     }
 
-    /**
-     * Checks whether this list is empty.
-     *
-     * @return bool TRUE if this list is empty, FALSE otherwise
-     */
     public function isEmpty(): bool
     {
         return $this->count() === 0;
@@ -111,8 +106,6 @@ class Collection extends \SplObjectStorage
      * Checks whether a model with a certain UID exists in this list
      *
      * @param positive-int $uid UID to test
-     *
-     * @return bool TRUE if a model with the UID $uid exists in this list, FALSE otherwise
      */
     public function hasUid(int $uid): bool
     {

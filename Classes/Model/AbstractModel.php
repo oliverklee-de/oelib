@@ -297,11 +297,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
     }
 
     /**
-     * Checks whether a data item with a certain key exists.
-     *
      * @param non-empty-string $key
-     *
-     * @return bool true if a data item with the key $key exists, false otherwise
      */
     protected function existsKey(string $key): bool
     {
@@ -393,7 +389,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
     /**
      * Gets this model's UID.
      *
-     * @return int<0, max> this model's UID, will be zero if this model does not have a UID yet
+     * @return int<0, max>
      */
     public function getUid(): int
     {
@@ -402,8 +398,6 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
 
     /**
      * Checks whether this model has a UID.
-     *
-     * @return bool TRUE if this model has a non-zero UID, FALSE otherwise
      */
     public function hasUid(): bool
     {
@@ -428,8 +422,6 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
 
     /**
      * Checks whether this is a virgin model (which has neither data nor UID).
-     *
-     * @return bool TRUE if this is a virgin model, FALSE otherwise
      */
     public function isVirgin(): bool
     {
@@ -437,10 +429,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
     }
 
     /**
-     * Checks whether this model is a ghost (has a UID, but is not fully loaded
-     * yet).
-     *
-     * @return bool TRUE if this model is a ghost, FALSE otherwise
+     * Checks whether this model is a ghost (has a UID, but is not fully loaded yet).
      */
     public function isGhost(): bool
     {
@@ -449,8 +438,6 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
 
     /**
      * Checks whether this model is currently loading.
-     *
-     * @return bool TRUE if this model is loading, FALSE otherwise
      */
     public function isLoading(): bool
     {
@@ -459,8 +446,6 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
 
     /**
      * Checks whether this model is fully loaded (has data).
-     *
-     * @return bool TRUE if this model is fully loaded, FALSE otherwise
      */
     public function isLoaded(): bool
     {
@@ -470,19 +455,12 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
     /**
      * Checks whether this model is dead (retrieving its data from the DB has
      * failed).
-     *
-     * @return bool TRUE if this model is dead, FALSE otherwise
      */
     public function isDead(): bool
     {
         return $this->getLoadStatus() === self::STATUS_DEAD;
     }
 
-    /**
-     * Checks whether this model is hidden.
-     *
-     * @return bool TRUE if this model is hidden, FALSE otherwise
-     */
     public function isHidden(): bool
     {
         return $this->getAsBoolean('hidden');
@@ -537,8 +515,6 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
     /**
      * Checks whether this model has been marked as dirty which means that this
      * model's data has changed compared to the initial state.
-     *
-     * @return bool TRUE if this model has been marked as dirty
      */
     public function isDirty(): bool
     {
@@ -564,11 +540,6 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
         }
     }
 
-    /**
-     * Checks whether this model is set to be deleted.
-     *
-     * @return bool TRUE if this model is set to deleted, FALSE otherwise
-     */
     public function isDeleted(): bool
     {
         return $this->getAsBoolean('deleted');

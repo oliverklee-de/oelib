@@ -46,10 +46,6 @@ class GermanZipCodeRepository extends Repository
     }
 
     /**
-     * Adds an object to this repository.
-     *
-     * @param object $object
-     *
      * @throws \BadMethodCallException
      */
     public function add($object): never
@@ -58,10 +54,6 @@ class GermanZipCodeRepository extends Repository
     }
 
     /**
-     * Removes an object from this repository.
-     *
-     * @param object $object
-     *
      * @throws \BadMethodCallException
      */
     public function remove($object): never
@@ -70,10 +62,6 @@ class GermanZipCodeRepository extends Repository
     }
 
     /**
-     * Replaces an existing object with the same identifier by the given object.
-     *
-     * @param object $modifiedObject
-     *
      * @throws \BadMethodCallException
      */
     public function update($modifiedObject): never
@@ -82,8 +70,6 @@ class GermanZipCodeRepository extends Repository
     }
 
     /**
-     * Removes all objects of this repository as if `remove()` was called for all of them.
-     *
      * @throws \BadMethodCallException
      */
     public function removeAll(): never

@@ -30,11 +30,6 @@ class PriceViewHelper extends AbstractViewHelper
 
     protected ?Currency $currency = null;
 
-    /**
-     * Sets the value of the price to render.
-     *
-     * @param float $value the value of the price to render, may be negative, positive or zero
-     */
     public function setValue(float $value): void
     {
         $this->value = $value;
@@ -68,8 +63,6 @@ class PriceViewHelper extends AbstractViewHelper
      *
      * If this function is called without setting a currency first, it will
      * use some default rendering for the price.
-     *
-     * @return string the rendered price
      */
     public function render(): string
     {

@@ -18,11 +18,6 @@ interface Identity
      */
     public function getUid(): int;
 
-    /**
-     * Checks whether this object has a UID.
-     *
-     * @return bool TRUE if this object has a non-zero UID, FALSE otherwise
-     */
     public function hasUid(): bool;
 
     /**

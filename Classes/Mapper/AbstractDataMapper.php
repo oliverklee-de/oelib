@@ -201,14 +201,9 @@ abstract class AbstractDataMapper
     }
 
     /**
-     * Checks whether a model with a certain UID actually exists in the database
-     * and could be loaded.
+     * Checks whether a model with a certain UID actually exists in the database and could be loaded.
      *
      * @param positive-int $uid the UID of the record to retrieve
-     * @param bool $allowHidden whether hidden records should be allowed to be retrieved
-     *
-     * @return bool TRUE if a model with the UID $uid exists in the database,
-     *                 FALSE otherwise
      */
     public function existsModel(int $uid, bool $allowHidden = false): bool
     {
@@ -323,12 +318,9 @@ abstract class AbstractDataMapper
     }
 
     /**
-     * Checks whether the relation is configured in the TCA to be an 1:n
-     * relation.
+     * Checks whether the relation is configured in the TCA to be an 1:n relation.
      *
      * @param non-empty-string $key key of the relation
-     *
-     * @return bool TRUE if the relation is an 1:n relation, FALSE otherwise
      */
     private function isOneToManyRelationConfigured(string $key): bool
     {
@@ -339,12 +331,9 @@ abstract class AbstractDataMapper
     }
 
     /**
-     * Checks whether the relation is configured in the TCA to be an n:1
-     * relation.
+     * Checks whether the relation is configured in the TCA to be an n:1 relation.
      *
      * @param non-empty-string $key key of the relation
-     *
-     * @return bool TRUE if the relation is an n:1 relation, FALSE otherwise
      */
     private function isManyToOneRelationConfigured(string $key): bool
     {
@@ -358,12 +347,9 @@ abstract class AbstractDataMapper
     }
 
     /**
-     * Checks whether there is a table for an m:n relation configured in the
-     * TCA.
+     * Checks whether there is a table for an m:n relation configured in the TCA.
      *
      * @param non-empty-string $key key of the relation
-     *
-     * @return bool TRUE if the relation's configuration provides an m:n table, FALSE otherwise
      */
     private function isManyToManyRelationConfigured(string $key): bool
     {
@@ -937,10 +923,6 @@ abstract class AbstractDataMapper
     /**
      * Returns the record data for an intermediate m:n-relation record.
      *
-     * @param int $uidLocal the UID of the local record
-     * @param int $uidForeign the UID of the foreign record
-     * @param int $sorting the sorting of the intermediate m:n-relation record
-     *
      * @return array{uid_local: int, uid_foreign: int, sorting: int} record data for an intermediate m:n-relation record
      */
     protected function getManyToManyRelationIntermediateRecordData(int $uidLocal, int $uidForeign, int $sorting): array
@@ -1029,8 +1011,6 @@ abstract class AbstractDataMapper
      * Checks whether $model is a memory-only dummy that must not be saved
      *
      * @param M $model the model to check
-     *
-     * @return bool TRUE if $model is a memory-only dummy, FALSE otherwise
      */
     private function isModelAMemoryOnlyDummy(AbstractModel $model): bool
     {
