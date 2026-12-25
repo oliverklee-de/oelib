@@ -17,6 +17,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Improve some type annotations (#2520)
+
 ## 7.0.0: Add support for TYPO3 13LTS and PHP 8.5, drop deprecated things
 
 ### Added

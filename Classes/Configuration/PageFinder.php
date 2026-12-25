@@ -22,7 +22,7 @@ class PageFinder
     private static ?PageFinder $instance = null;
 
     /**
-     * @var int the manually set page UID
+     * @var int<0, max> the manually set page UID
      */
     private int $storedPageUid = 0;
 
@@ -86,7 +86,7 @@ class PageFinder
                 $pageUid = 0;
         }
 
-        return $pageUid > 0 ? $pageUid : 0;
+        return max($pageUid, 0);
     }
 
     /**
@@ -140,17 +140,11 @@ class PageFinder
         return $result;
     }
 
-    /**
-     * Checks whether a front end (with a non-zero page UID) is present.
-     *
-     * @return bool TRUE if there is a front end with a non-zero page UID,
-     *                 FALSE otherwise
-     */
     private function hasFrontEnd(): bool
     {
         $frontEndController = $this->getFrontEndController();
 
-        return $frontEndController instanceof TypoScriptFrontendController && $frontEndController->id > 0;
+        return ($frontEndController instanceof TypoScriptFrontendController) && ($frontEndController->id > 0);
     }
 
     /**
@@ -163,21 +157,15 @@ class PageFinder
         return (int)($_GET['id'] ?? 0) > 0;
     }
 
-    /**
-     * Checks whether a manual page UID has been set.
-     *
-     * @return bool TRUE if a page UID has been set manually, FALSE otherwise
-     */
     private function hasManualPageUid(): bool
     {
         return $this->storedPageUid > 0;
     }
 
-    /**
-     * Returns the current front-end instance.
-     */
-    protected function getFrontEndController(): ?TypoScriptFrontendController
+    private function getFrontEndController(): ?TypoScriptFrontendController
     {
-        return $GLOBALS['TSFE'] ?? null;
+        $controller = $GLOBALS['TSFE'] ?? null;
+
+        return ($controller instanceof TypoScriptFrontendController) ? $controller : null;
     }
 }
