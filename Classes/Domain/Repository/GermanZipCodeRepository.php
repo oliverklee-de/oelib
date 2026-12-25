@@ -52,7 +52,7 @@ class GermanZipCodeRepository extends Repository
      *
      * @throws \BadMethodCallException
      */
-    public function add($object): void
+    public function add($object): never
     {
         $this->preventWriteOperation();
     }
@@ -64,7 +64,7 @@ class GermanZipCodeRepository extends Repository
      *
      * @throws \BadMethodCallException
      */
-    public function remove($object): void
+    public function remove($object): never
     {
         $this->preventWriteOperation();
     }
@@ -76,7 +76,7 @@ class GermanZipCodeRepository extends Repository
      *
      * @throws \BadMethodCallException
      */
-    public function update($modifiedObject): void
+    public function update($modifiedObject): never
     {
         $this->preventWriteOperation();
     }
@@ -86,7 +86,7 @@ class GermanZipCodeRepository extends Repository
      *
      * @throws \BadMethodCallException
      */
-    public function removeAll(): void
+    public function removeAll(): never
     {
         $this->preventWriteOperation();
     }
@@ -94,7 +94,7 @@ class GermanZipCodeRepository extends Repository
     /**
      * @throws \BadMethodCallException
      */
-    private function preventWriteOperation(): void
+    private function preventWriteOperation(): never
     {
         throw new \BadMethodCallException(
             'This is a read-only repository in which the removeAll method must not be called.',
