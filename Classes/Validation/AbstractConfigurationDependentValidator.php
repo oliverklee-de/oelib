@@ -62,10 +62,7 @@ abstract class AbstractConfigurationDependentValidator extends AbstractValidator
         $this->requiredFields = GeneralUtility::trimExplode(',', $requiredFieldsSetting, true);
     }
 
-    /**
-     * @param mixed $value
-     */
-    protected function isValid($value): void
+    protected function isValid(mixed $value): void
     {
         $modelClassName = $this->getModelClassName();
         if (!$value instanceof $modelClassName) {

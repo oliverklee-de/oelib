@@ -24,9 +24,7 @@ final class TestingObjectWithPublicAccessors extends AbstractObjectWithPublicAcc
     }
 
     /**
-     * Gets the value of the data item for the key $key.
-     *
-     * @return mixed the data for the key $key, will be null if the key has not been set yet
+     * @param non-empty-string $key
      */
     protected function get(string $key): mixed
     {
@@ -36,10 +34,9 @@ final class TestingObjectWithPublicAccessors extends AbstractObjectWithPublicAcc
     /**
      * Sets the value of the data item for the key $key.
      *
-     * @param string $key the key of the data item to get, must not be empty
-     * @param mixed $value the data for the key $key
+     * @param non-empty-string $key
      */
-    protected function set(string $key, $value): void
+    protected function set(string $key, mixed $value): void
     {
         $this->data[$key] = $value;
     }
