@@ -2281,7 +2281,7 @@ final class TemplateTest extends UnitTestCase
             . 'Even more text.',
         );
         $this->subject->hideSubpartsArray(['FIRST_MY_SUBPART']);
-        $this->subject->unhideSubpartsArray(['MY_SUBPART'], [''], 'FIRST');
+        $this->subject->unhideSubpartsArray(['MY_SUBPART'], [], 'FIRST');
         self::assertSame(
             'Some text. More text here. More text there. Even more text.',
             $this->subject->getSubpart(),
@@ -2302,7 +2302,7 @@ final class TemplateTest extends UnitTestCase
         $this->subject->hideSubpartsArray(['FIRST_MY_SUBPART_2']);
         $this->subject->unhideSubpartsArray(
             ['1', '2'],
-            [''],
+            [],
             'FIRST_MY_SUBPART',
         );
         self::assertSame(

@@ -56,8 +56,7 @@ class Template
      * Gets the HTML template in the file specified in the parameter $filename,
      * stores it and retrieves all subparts, writing them to $this->subparts.
      *
-     * @param string $fileName the file name of the HTML template to process, must be an existing file, must not be
-     *     empty
+     * @param non-empty-string $fileName
      */
     public function processTemplateFromFile(string $fileName): void
     {
@@ -89,7 +88,7 @@ class Template
 
     /**
      * Recursively extracts all subparts from $templateCode and writes them to
-     * $this->subparts.
+     * `$this->subparts`.
      *
      * @param string $templateCode the template code to process, may be empty
      */
@@ -381,7 +380,7 @@ class Template
      *
      * @param array<string|int, non-empty-string> $subparts subpart names to unhide
      *        (may be empty, case-insensitive, will get uppercased)
-     * @param string[] $permanentlyHiddenSubparts subpart names that shouldn't get unhidden
+     * @param array<non-empty-string> $permanentlyHiddenSubparts subpart names that shouldn't get unhidden
      * @param string $prefix prefix to the subpart names (may be empty, case-insensitive, will get uppercased)
      */
     public function unhideSubpartsArray(
