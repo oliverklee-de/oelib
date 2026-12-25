@@ -79,8 +79,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame('foo', $model->getTitle());
     }
 
@@ -131,8 +131,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
     {
         $mappedModel = $this->subject->getNewGhost();
 
-        /** @var TestingModel $model */
         $model = $this->subject->getModel(['uid' => $mappedModel->getUid(), 'title' => 'new title']);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             'new title',
             $model->getTitle(),
@@ -168,8 +168,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $mappedModel = $this->subject->getNewGhost();
         $mappedModel->setData(['title' => 'foo']);
 
-        /** @var TestingModel $model */
         $model = $this->subject->getModel(['uid' => $mappedModel->getUid()]);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             'foo',
             $model->getTitle(),
@@ -182,8 +182,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $mappedModel = $this->subject->getNewGhost();
         $mappedModel->setData(['title' => 'foo']);
 
-        /** @var TestingModel $model */
         $model = $this->subject->getModel(['uid' => $mappedModel->getUid(), 'title' => 'new title']);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             'foo',
             $model->getTitle(),
@@ -204,8 +204,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
     #[Test]
     public function getModelForNonMappedUidReturnsModelWithChildrenList(): void
     {
-        /** @var TestingModel $model */
         $model = $this->subject->getModel(['uid' => 2]);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertInstanceOf(
             Collection::class,
             $model->getChildren(),
@@ -268,11 +268,11 @@ final class AbstractDataMapperTest extends FunctionalTestCase
     #[Test]
     public function getListOfModelsReturnsListOfModelWithProvidedTitle(): void
     {
-        /** @var Collection<TestingModel> $models */
+        /** @vaar Collection<TestingModel> $models */
         $models = $this->subject->getListOfModels([['uid' => 1, 'title' => 'foo']]);
 
-        /** @var TestingModel $current */
         $current = $models->current();
+        self::assertInstanceOf(TestingModel::class, $current);
         self::assertSame('foo', $current->getTitle());
     }
 
@@ -389,8 +389,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->getTitle();
 
         self::assertTrue(
@@ -663,10 +663,10 @@ final class AbstractDataMapperTest extends FunctionalTestCase
     #[Test]
     public function getLoadedTestingModelSetsTheProvidedData(): void
     {
-        /** @var TestingModel $model */
         $model = $this->subject->getLoadedTestingModel(
             ['title' => 'foo'],
         );
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertSame(
             'foo',
@@ -700,8 +700,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertNull(
             $model->getFriend(),
         );
@@ -738,8 +738,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         \assert($uid > 0);
         $connection->update('tx_oelib_test', ['friend' => $uid], ['uid' => $uid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertSame(
             $model,
@@ -762,8 +762,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertInstanceOf(
             FrontEndUser::class,
             $model->getOwner(),
@@ -821,8 +821,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertTrue(
             $model->getChildren()->isEmpty(),
         );
@@ -841,8 +841,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             (string)$childUid,
             $model->getChildren()->getUids(),
@@ -865,8 +865,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $childUid1 . ',' . $childUid2,
             $model->getChildren()->getUids(),
@@ -885,8 +885,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             (string)$childUid1,
             $model->getChildren()->getUids(),
@@ -902,8 +902,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertSame(
             $model,
@@ -920,8 +920,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertFalse(
             $model->getChildren()->isRelationOwnedByParent(),
@@ -941,8 +941,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertTrue(
             $model->getRelatedRecords()->isEmpty(),
         );
@@ -962,8 +962,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_test_article_mm');
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             (string)$relatedUid,
             $model->getRelatedRecords()->getUids(),
@@ -988,8 +988,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid1]);
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid2]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $relatedUid1 . ',' . $relatedUid2,
             $model->getRelatedRecords()->getUids(),
@@ -1020,8 +1020,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
             ['uid_local' => $uid, 'uid_foreign' => $relatedUid2, 'sorting' => 1],
         );
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $relatedUid2 . ',' . $relatedUid1,
             $model->getRelatedRecords()->getUids(),
@@ -1037,8 +1037,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertSame(
             $model,
@@ -1055,8 +1055,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertFalse(
             $model->getRelatedRecords()->isRelationOwnedByParent(),
@@ -1076,8 +1076,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertTrue(
             $model->getBidirectional()->isEmpty(),
         );
@@ -1097,8 +1097,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_test_article_mm');
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($relatedUid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             (string)$uid,
             $model->getBidirectional()->getUids(),
@@ -1123,8 +1123,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid1, 'uid_foreign' => $relatedUid]);
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid2, 'uid_foreign' => $relatedUid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($relatedUid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $uid1 . ',' . $uid2,
             $model->getBidirectional()->getUids(),
@@ -1149,8 +1149,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid1, 'uid_foreign' => $relatedUid]);
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid2, 'uid_foreign' => $relatedUid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($relatedUid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $uid2 . ',' . $uid1,
             $model->getBidirectional()->getUids(),
@@ -1166,8 +1166,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertSame(
             $model,
@@ -1184,8 +1184,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertFalse(
             $model->getBidirectional()->isRelationOwnedByParent(),
@@ -1205,8 +1205,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertTrue(
             $model->getComposition()->isEmpty(),
         );
@@ -1226,8 +1226,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relatedUid = (int)$relationConnection->lastInsertId('tx_oelib_testchild');
         \assert($relatedUid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             (string)$relatedUid,
             $model->getComposition()->getUids(),
@@ -1290,8 +1290,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relatedUid = (int)$relationConnection->lastInsertId('tx_oelib_testchild');
         \assert($relatedUid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame((string)$relatedUid, $model->getCompositionWithoutSorting()->getUids());
     }
 
@@ -1306,8 +1306,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_testchild');
         $relationConnection->insert('tx_oelib_testchild', ['parent' => $uid, 'deleted' => 1]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertTrue($model->getComposition()->isEmpty());
     }
@@ -1329,8 +1329,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relatedUid2 = (int)$relationConnection->lastInsertId('tx_oelib_testchild');
         \assert($relatedUid2 > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $relatedUid1 . ',' . $relatedUid2,
             $model->getComposition()->getUids(),
@@ -1354,8 +1354,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relatedUid2 = (int)$relationConnection->lastInsertId('tx_oelib_testchild');
         \assert($relatedUid2 > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             $relatedUid2 . ',' . $relatedUid1,
             $model->getComposition()->getUids(),
@@ -1371,8 +1371,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertSame(
             $model,
@@ -1389,8 +1389,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         self::assertTrue(
             $model->getComposition()->isRelationOwnedByParent(),
@@ -1433,10 +1433,10 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
-        /** @var TestingModel $firstChild */
+        self::assertInstanceOf(TestingModel::class, $model);
         $firstChild = $model->getChildren()->first();
+        self::assertInstanceOf(TestingModel::class, $firstChild);
         self::assertSame($childTitle, $firstChild->getTitle());
     }
 
@@ -1473,10 +1473,10 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_test_article_mm');
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
-        /** @var TestingModel $firstRelatedModel */
+        self::assertInstanceOf(TestingModel::class, $model);
         $firstRelatedModel = $model->getRelatedRecords()->first();
+        self::assertInstanceOf(TestingModel::class, $firstRelatedModel);
         self::assertSame($relatedTitle, $firstRelatedModel->getTitle());
     }
 
@@ -1514,8 +1514,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_test_article_mm');
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($relatedUid);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame((string)$uid, $model->getBidirectional()->getUids());
     }
 
@@ -1533,10 +1533,10 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_testchild');
         $relationConnection->insert('tx_oelib_testchild', ['parent' => $uid, 'title' => $relatedTitle]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
-        /** @var TestingModel $firstChildModel */
+        self::assertInstanceOf(TestingModel::class, $model);
         $firstChildModel = $model->getComposition()->first();
+        self::assertInstanceOf(TestingChildModel::class, $firstChildModel);
         self::assertSame($relatedTitle, $firstChildModel->getTitle());
     }
 
@@ -1560,8 +1560,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $connection = $this->getConnectionPool()->getConnectionForTable('tx_oelib_test');
         $connection->insert('tx_oelib_test', ['title' => 'foo']);
 
-        /** @var TestingModel $model */
         $model = $this->subject->findSingleByWhereClause(['title' => 'foo']);
+        self::assertInstanceOf(TestingModel::class, $model);
         self::assertSame(
             'foo',
             $model->getTitle(),
@@ -1576,12 +1576,12 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model1 */
         $model1 = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model1);
         $model1->setTitle('bar');
 
-        /** @var TestingModel $model2 */
         $model2 = $this->subject->findSingleByWhereClause(['title' => 'foo']);
+        self::assertInstanceOf(TestingModel::class, $model2);
         self::assertSame(
             'bar',
             $model2->getTitle(),
@@ -1624,8 +1624,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
         $model->markAsDead();
 
@@ -1646,8 +1646,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
         $model->markAsClean();
 
@@ -1668,8 +1668,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -1810,8 +1810,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -1831,8 +1831,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -1914,8 +1914,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -2124,8 +2124,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
         $model->setToDeleted();
 
@@ -2147,8 +2147,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $connection->insert('tx_oelib_test', ['friend' => $friendUid]);
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -2173,8 +2173,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $connection->insert('tx_oelib_test', ['children' => $childUid1 . ',' . $childUid2]);
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -2203,8 +2203,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid1]);
         $relationConnection->insert('tx_oelib_test_article_mm', ['uid_local' => $uid, 'uid_foreign' => $relatedUid2]);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -2223,8 +2223,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $composition = $model->getComposition();
@@ -2256,8 +2256,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $composition = $model->getComposition();
@@ -2290,8 +2290,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $component = new TestingChildModel();
@@ -2319,8 +2319,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $newComponent1 = new TestingChildModel();
@@ -2352,8 +2352,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $component = new TestingChildModel();
@@ -2420,11 +2420,11 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $connection->insert('tx_oelib_test', ['friend' => $friendUid]);
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
-        /** @var TestingModel $friend */
         $friend = $this->subject->find($friendUid);
+        self::assertInstanceOf(TestingModel::class, $friend);
         $friend->setTitle('foo');
 
         $this->subject->save($model);
@@ -2446,8 +2446,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setFriend($friend);
 
         $this->subject->save($model);
@@ -2472,11 +2472,11 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $connection->insert('tx_oelib_test', ['children' => $childUid1 . ',' . $childUid2]);
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
-        /** @var TestingModel $child */
         $child = $this->subject->find($childUid1);
+        self::assertInstanceOf(TestingModel::class, $child);
         $child->setTitle('foo');
 
         $this->subject->save($model);
@@ -2496,8 +2496,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
 
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('bar');
 
         $this->subject->save($model);
@@ -2518,8 +2518,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $parentUid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($parentUid > 0);
 
-        /** @var TestingModel $parent */
         $parent = $this->subject->find($parentUid);
+        self::assertInstanceOf(TestingModel::class, $parent);
         $child = $this->subject->getNewGhost();
 
         $parent->getChildren()->add($child);
@@ -2538,8 +2538,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $parentUid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($parentUid > 0);
 
-        /** @var TestingModel $parent */
         $parent = $this->subject->find($parentUid);
+        self::assertInstanceOf(TestingModel::class, $parent);
         $child = $this->subject->getNewGhost();
         /** @var Collection<TestingModel> $list */
         $list = new Collection();
@@ -2561,8 +2561,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $parentUid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($parentUid > 0);
 
-        /** @var TestingModel $parent */
         $parent = $this->subject->find($parentUid);
+        self::assertInstanceOf(TestingModel::class, $parent);
         $child = $this->subject->getNewGhost();
         $parent->getChildren()->add($child);
         $parent->getChildren()->rewind();
@@ -2588,8 +2588,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $childUid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($childUid > 0);
 
-        /** @var TestingModel $parent */
         $parent = $this->subject->find($parentUid);
+        self::assertInstanceOf(TestingModel::class, $parent);
         $child = $this->subject->find($childUid);
 
         $parent->getRelatedRecords()->add($child);
@@ -2621,8 +2621,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $childUid2 = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($childUid2 > 0);
 
-        /** @var TestingModel $parent */
         $parent = $this->subject->find($parentUid);
+        self::assertInstanceOf(TestingModel::class, $parent);
         $child1 = $this->subject->find($childUid1);
         $child2 = $this->subject->find($childUid2);
 
@@ -2654,8 +2654,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         \assert($childUid > 0);
 
         $parent = $this->subject->find($parentUid);
-        /** @var TestingModel $child */
         $child = $this->subject->find($childUid);
+        self::assertInstanceOf(TestingModel::class, $child);
 
         $child->getBidirectional()->add($parent);
         $this->subject->save($child);
@@ -2688,8 +2688,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $parent1 = $this->subject->find($parentUid1);
         $parent2 = $this->subject->find($parentUid2);
-        /** @var TestingModel $child */
         $child = $this->subject->find($childUid);
+        self::assertInstanceOf(TestingModel::class, $child);
 
         $child->getBidirectional()->add($parent1);
         $child->getBidirectional()->add($parent2);
@@ -2799,8 +2799,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
         $model->setTitle('Earl Grey');
 
         $this->subject->save($model);
@@ -2819,8 +2819,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid1 = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid1 > 0);
-        /** @var TestingModel $model1 */
         $model1 = $this->subject->find($uid1);
+        self::assertInstanceOf(TestingModel::class, $model1);
         $model1->setTitle('Earl Grey');
 
         $this->subject->save($model1);
@@ -2828,8 +2828,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
         $connection->insert('tx_oelib_test', ['title' => 'Earl Grey']);
         $uid2 = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid2 > 0);
-        /** @var TestingModel $model2 */
         $model2 = $this->subject->find($uid2);
+        self::assertInstanceOf(TestingModel::class, $model2);
         $model2->setTitle('Earl Grey');
 
         $this->subject->save($model2);
@@ -3008,7 +3008,7 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         /** @var TestingModel $model */
         $model = $this->subject->find($uid);
-        /** @var TestingModel $relatedModel */
+        /** @var TestingChildModel $relatedModel */
         $relatedModel = $model->getComposition()->first();
 
         $model->setTitle('foo');
@@ -3033,8 +3033,8 @@ final class AbstractDataMapperTest extends FunctionalTestCase
 
         $uid = (int)$connection->lastInsertId('tx_oelib_test');
         \assert($uid > 0);
-        /** @var TestingModel $model */
         $model = $this->subject->find($uid);
+        self::assertInstanceOf(TestingModel::class, $model);
 
         // @phpstan-ignore-next-line We are explicitly testing for a contract violation here.
         $this->mapperRegistry->getByClassName(TestingChildMapper::class)->findAllByRelation($model, '');

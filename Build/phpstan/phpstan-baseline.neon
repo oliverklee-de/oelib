@@ -511,12 +511,6 @@ parameters:
 			path: ../../Tests/Functional/Mapper/AbstractDataMapperTest.php
 
 		-
-			rawMessage: PHPDoc tag @var with type OliverKlee\Oelib\Tests\Unit\Model\Fixtures\TestingModel is not subtype of type OliverKlee\Oelib\Tests\Unit\Model\Fixtures\TestingChildModel|null.
-			identifier: varTag.type
-			count: 2
-			path: ../../Tests/Functional/Mapper/AbstractDataMapperTest.php
-
-		-
 			rawMessage: 'Parameter #1 $data of method OliverKlee\Oelib\Model\AbstractModel::setData() expects array<non-empty-string, bool|float|int|object|string|null>, array<string, int|string> given.'
 			identifier: argument.type
 			count: 7
