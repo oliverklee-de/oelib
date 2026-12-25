@@ -91,12 +91,6 @@ parameters:
 			path: ../../Classes/Configuration/PageFinder.php
 
 		-
-			rawMessage: 'Method OliverKlee\Oelib\Configuration\PageFinder::getFrontEndController() should return TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController|null but returns mixed.'
-			identifier: return.type
-			count: 1
-			path: ../../Classes/Configuration/PageFinder.php
-
-		-
 			rawMessage: 'Method OliverKlee\Oelib\Configuration\TypoScriptConfiguration::getAsMultidimensionalArray() should return array<string, array<int|string, mixed>|int|string> but returns array<mixed, mixed>.'
 			identifier: return.type
 			count: 1
