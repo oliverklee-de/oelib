@@ -64,7 +64,6 @@ updates:
       - dependency-name: "symfony/*"
       - dependency-name: "typo3/cms-*"
       - dependency-name: "typo3/coding-standards"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "typo3/testing-framework"
         update-types: ["version-update:semver-major"]
     versioning-strategy: "increase"
