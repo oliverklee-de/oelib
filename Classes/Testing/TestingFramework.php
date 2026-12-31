@@ -101,7 +101,7 @@ final class TestingFramework
         $connection->insert($table, $dataToInsert);
 
         $uid = (int)$connection->lastInsertId($table);
-        \assert($uid > 0);
+        assert($uid > 0);
 
         return $uid;
     }
@@ -117,7 +117,7 @@ final class TestingFramework
     {
         $dataToInsert = [];
         foreach ($rawData as $key => $value) {
-            $dataToInsert[$key] = \is_bool($value) ? (int)$value : $value;
+            $dataToInsert[$key] = is_bool($value) ? (int)$value : $value;
         }
         if ($dataToInsert === []) {
             $dataToInsert['pid'] = 0;
@@ -137,7 +137,7 @@ final class TestingFramework
     public function createFrontEndPage(int $parentUid = 0, ?array $data = null): int
     {
         $data ??= [];
-        $hasSlug = \array_key_exists('slug', $data);
+        $hasSlug = array_key_exists('slug', $data);
         $uid = $this->createGeneralPageRecord(1, $parentUid, $data);
         if (!$hasSlug) {
             $this->changeRecord('pages', $uid, ['slug' => '/' . $uid]);
@@ -229,8 +229,8 @@ final class TestingFramework
             $frontEndUserGroupsWithoutSpaces = (string)$this->createFrontEndUserGroup();
         }
 
-        $groupsCheckResult = \preg_match('/^(?:[1-9]+\\d*,?)+$/', $frontEndUserGroupsWithoutSpaces);
-        if (!\is_int($groupsCheckResult) || $groupsCheckResult === 0) {
+        $groupsCheckResult = preg_match('/^(?:[1-9]+\\d*,?)+$/', $frontEndUserGroupsWithoutSpaces);
+        if (!is_int($groupsCheckResult) || $groupsCheckResult === 0) {
             throw new \InvalidArgumentException(
                 '$frontEndUserGroups must contain a comma-separated list of UIDs. Each UID must be > 0.',
                 1_331_489_824,
@@ -562,8 +562,8 @@ final class TestingFramework
         GeneralUtility::mkdir_deep($configurationDirectoryForTestingDummySite);
 
         $url = $this->getFakeSiteUrl();
-        $contents =
-            "rootPageId: {$pageUid}
+        $contents
+            = "rootPageId: {$pageUid}
 base: '{$url}'
 baseVariants: {  }
 languages:
@@ -583,8 +583,8 @@ errorHandling: {  }
 routes: {  }";
 
         $file = $configurationDirectoryForTestingDummySite . '/config.yaml';
-        \file_put_contents($file, $contents);
-        if (!\is_readable($file)) {
+        file_put_contents($file, $contents);
+        if (!is_readable($file)) {
             throw new \RuntimeException('Site config file "' . $file . '" could not be created.', 1_634_918_114);
         }
     }

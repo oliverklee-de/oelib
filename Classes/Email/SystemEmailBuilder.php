@@ -18,7 +18,7 @@ class SystemEmailBuilder
     {
         $email = MailUtility::getSystemFromAddress();
         $name = MailUtility::getSystemFromName();
-        if (!\is_string($name)) {
+        if (!is_string($name)) {
             $name = '';
         }
 

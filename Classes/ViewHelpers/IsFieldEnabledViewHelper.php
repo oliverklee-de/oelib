@@ -69,9 +69,9 @@ class IsFieldEnabledViewHelper extends AbstractConditionViewHelper
     public static function verdict(array $arguments, RenderingContextInterface $renderingContext): bool
     {
         $configurationKey = $arguments['configurationKey'] ?? null;
-        if (!\is_string($configurationKey)) {
+        if (!is_string($configurationKey)) {
             throw new \UnexpectedValueException(
-                'The variable "configurationKey" must be a string, but was: ' . \gettype($configurationKey),
+                'The variable "configurationKey" must be a string, but was: ' . gettype($configurationKey),
                 1743708980,
             );
         }
@@ -83,7 +83,7 @@ class IsFieldEnabledViewHelper extends AbstractConditionViewHelper
 
         $verdict = false;
         foreach (self::getFieldsToCheck($arguments) as $fieldName) {
-            if (\in_array($fieldName, $enabledFields, true)) {
+            if (in_array($fieldName, $enabledFields, true)) {
                 $verdict = true;
                 break;
             }
@@ -102,9 +102,9 @@ class IsFieldEnabledViewHelper extends AbstractConditionViewHelper
     private static function getFieldsToCheck(array $arguments): array
     {
         $fieldsNamesArgument = $arguments['fieldName'] ?? '';
-        if (!\is_string($fieldsNamesArgument)) {
+        if (!is_string($fieldsNamesArgument)) {
             throw new \InvalidArgumentException(
-                'The argument "fieldName" must be a string, but was ' . \gettype($fieldsNamesArgument),
+                'The argument "fieldName" must be a string, but was ' . gettype($fieldsNamesArgument),
                 1_651_496_544,
             );
         }
@@ -128,7 +128,7 @@ class IsFieldEnabledViewHelper extends AbstractConditionViewHelper
         string $configurationKey,
     ): array {
         $settings = $renderingContext->getVariableProvider()->get('settings');
-        if (!\is_array($settings)) {
+        if (!is_array($settings)) {
             throw new \UnexpectedValueException('No settings in the variable container found.', 1_651_153_736);
         }
         if (!isset($settings[$configurationKey])) {
@@ -139,7 +139,7 @@ class IsFieldEnabledViewHelper extends AbstractConditionViewHelper
         }
 
         $enabledFieldsConfiguration = $settings[$configurationKey];
-        if (!\is_string($enabledFieldsConfiguration)) {
+        if (!is_string($enabledFieldsConfiguration)) {
             throw new \UnexpectedValueException(
                 'The setting "' . $configurationKey . '" needs to be a string.',
                 1_651_155_151,

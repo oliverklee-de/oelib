@@ -40,7 +40,7 @@ class MapperRegistry
             /** @var M $mapper */
             $mapper = $this->mappers[$className];
         } else {
-            if (!\class_exists($className)) {
+            if (!class_exists($className)) {
                 throw new \InvalidArgumentException(
                     'No mapper class "' . $className . '" could be found.',
                     1_632_844_178,

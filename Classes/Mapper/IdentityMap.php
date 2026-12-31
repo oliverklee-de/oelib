@@ -36,7 +36,7 @@ class IdentityMap
         }
 
         $uid = $model->getUid();
-        \assert($uid > 0);
+        assert($uid > 0);
         $this->items[$uid] = $model;
         $this->highestUid = max($this->highestUid, $model->getUid());
     }

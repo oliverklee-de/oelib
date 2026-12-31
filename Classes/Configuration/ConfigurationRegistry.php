@@ -91,9 +91,9 @@ class ConfigurationRegistry
     {
         $data = $this->getCompleteTypoScriptSetup();
 
-        foreach (\explode('.', $namespace) as $namespaceSegment) {
+        foreach (explode('.', $namespace) as $namespaceSegment) {
             $data = $data[$namespaceSegment . '.'] ?? null;
-            if (!\is_array($data)) {
+            if (!is_array($data)) {
                 $data = [];
                 break;
             }

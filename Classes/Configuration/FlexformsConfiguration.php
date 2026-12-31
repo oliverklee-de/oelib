@@ -25,9 +25,9 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
     public function __construct(ContentObjectRenderer $contentObject)
     {
         $data = $contentObject->data['pi_flexform'] ?? null;
-        if (\is_string($data) && $data !== '') {
+        if (is_string($data) && $data !== '') {
             $this->parseXmlIntoDocument($data);
-        } elseif (\is_array($data)) {
+        } elseif (is_array($data)) {
             $this->data = $data;
         }
     }
@@ -35,14 +35,14 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
     private function parseXmlIntoDocument(string $flexFormsXml): void
     {
         $document = new \DOMDocument();
-        $libXmlState = \libxml_use_internal_errors(true);
+        $libXmlState = libxml_use_internal_errors(true);
         $document->loadXML($flexFormsXml);
-        if (\libxml_get_errors() === []) {
+        if (libxml_get_errors() === []) {
             $this->xPath = new \DOMXPath($document);
         }
 
-        \libxml_clear_errors();
-        \libxml_use_internal_errors($libXmlState);
+        libxml_clear_errors();
+        libxml_use_internal_errors($libXmlState);
     }
 
     /**
@@ -61,7 +61,7 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
     {
         if ($this->xPath instanceof \DOMXPath) {
             $value = $this->getFromXml($key);
-        } elseif (\is_array($this->data)) {
+        } elseif (is_array($this->data)) {
             $value = $this->getFromArray($this->data, $key);
         } else {
             $value = null;
@@ -95,14 +95,14 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
         $value = null;
         foreach ($haystack as $contents) {
             // We expect nested array, but let's safeguard against bogus data.
-            if (!\is_array($contents)) {
+            if (!is_array($contents)) {
                 continue;
             }
 
             // Do we have a direct match?
             if (isset($contents[$needleKey])) {
                 $candidate = $this->getFirstElementOfPotentialArray($contents[$needleKey]);
-                if (\is_string($candidate) || \is_int($candidate)) {
+                if (is_string($candidate) || is_int($candidate)) {
                     $value = (string)$candidate;
                     break;
                 }
@@ -111,7 +111,7 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
             // No match … then let's recurse.
             $value = $this->getFromArray($contents, $needleKey);
             // If there is a match now, stop.
-            if (\is_string($value)) {
+            if (is_string($value)) {
                 break;
             }
         }
@@ -121,12 +121,12 @@ class FlexformsConfiguration extends AbstractReadOnlyObjectWithPublicAccessors i
 
     private function getFirstElementOfPotentialArray(mixed $array): mixed
     {
-        if (!\is_array($array)) {
+        if (!is_array($array)) {
             return null;
         }
 
-        \reset($array);
+        reset($array);
 
-        return \current($array);
+        return current($array);
     }
 }

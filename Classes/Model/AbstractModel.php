@@ -151,7 +151,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
         if ($this->existsKey('uid')) {
             if (!$this->hasUid()) {
                 $rawUid = $this->data['uid'];
-                $uid = (\is_int($rawUid) || \is_string($rawUid)) ? (int)$rawUid : 0;
+                $uid = (is_int($rawUid) || is_string($rawUid)) ? (int)$rawUid : 0;
                 if ($uid > 0) {
                     $this->setUid($uid);
                 }
@@ -378,7 +378,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
 
             $this->markAsLoading();
             $callback = $this->loadCallback;
-            if (!\is_callable($callback)) {
+            if (!is_callable($callback)) {
                 throw new \RuntimeException('Model load callback is not callable.', 1_646_325_797);
             }
 
@@ -563,7 +563,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
     public function setTimestamp(): void
     {
         $timestamp = GeneralUtility::makeInstance(Context::class)->getPropertyFromAspect('date', 'timestamp');
-        \assert(\is_int($timestamp));
+        assert(is_int($timestamp));
         $this->setAsInteger('tstamp', $timestamp);
     }
 
@@ -589,7 +589,7 @@ abstract class AbstractModel extends AbstractObjectWithAccessors implements Iden
         }
 
         $timestamp = GeneralUtility::makeInstance(Context::class)->getPropertyFromAspect('date', 'timestamp');
-        \assert(\is_int($timestamp));
+        assert(is_int($timestamp));
         $this->setAsInteger('crdate', $timestamp);
     }
 

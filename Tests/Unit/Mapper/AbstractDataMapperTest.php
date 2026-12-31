@@ -223,7 +223,7 @@ final class AbstractDataMapperTest extends UnitTestCase
     {
         $ghost = $this->subject->getNewGhost();
         $uid = $ghost->getUid();
-        \assert($uid >= 1);
+        assert($uid >= 1);
 
         self::assertSame(
             $ghost,
