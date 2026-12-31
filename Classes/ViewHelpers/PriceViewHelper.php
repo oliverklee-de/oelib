@@ -43,7 +43,7 @@ class PriceViewHelper extends AbstractViewHelper
      */
     public function setCurrencyFromIsoAlpha3Code(string $isoAlpha3Code): void
     {
-        if (\strlen($isoAlpha3Code) !== 3) {
+        if (strlen($isoAlpha3Code) !== 3) {
             $this->currency = null;
             return;
         }
@@ -68,7 +68,7 @@ class PriceViewHelper extends AbstractViewHelper
     {
         $currency = $this->currency;
         if (!$currency instanceof Currency) {
-            return \number_format($this->value, 2, '.', '');
+            return number_format($this->value, 2, '.', '');
         }
 
         $result = '';
@@ -77,7 +77,7 @@ class PriceViewHelper extends AbstractViewHelper
             $result .= $currency->getLeftSymbol() . ' ';
         }
 
-        $result .= \number_format(
+        $result .= number_format(
             $this->value,
             $currency->getDecimalDigits(),
             $currency->getDecimalSeparator(),

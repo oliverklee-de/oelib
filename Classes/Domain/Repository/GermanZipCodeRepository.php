@@ -27,12 +27,12 @@ class GermanZipCodeRepository extends Repository
 
     public function findOneByZipCode(string $zipCode): ?GermanZipCode
     {
-        $zipCodeCheckResult = \preg_match('/^\\d{5}$/', $zipCode);
-        if (!\is_int($zipCodeCheckResult) || $zipCodeCheckResult === 0) {
+        $zipCodeCheckResult = preg_match('/^\\d{5}$/', $zipCode);
+        if (!is_int($zipCodeCheckResult) || $zipCodeCheckResult === 0) {
             return null;
         }
 
-        if (\array_key_exists($zipCode, $this->cachedResults)) {
+        if (array_key_exists($zipCode, $this->cachedResults)) {
             return $this->cachedResults[$zipCode];
         }
 

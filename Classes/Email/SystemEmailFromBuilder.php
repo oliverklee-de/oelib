@@ -21,9 +21,9 @@ class SystemEmailFromBuilder
     {
         $configuration = $this->getEmailConfiguration();
         $emailAddress = $configuration['defaultMailFromAddress'] ?? '';
-        \assert(\is_string($emailAddress));
+        assert(is_string($emailAddress));
 
-        return \filter_var($emailAddress, FILTER_VALIDATE_EMAIL) !== false;
+        return filter_var($emailAddress, FILTER_VALIDATE_EMAIL) !== false;
     }
 
     /**
@@ -33,7 +33,7 @@ class SystemEmailFromBuilder
     {
         $configuration = $GLOBALS['TYPO3_CONF_VARS']['MAIL'] ?? null;
 
-        return \is_array($configuration) ? $configuration : [];
+        return is_array($configuration) ? $configuration : [];
     }
 
     /**

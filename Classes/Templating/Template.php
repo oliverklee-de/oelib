@@ -61,7 +61,7 @@ class Template
     public function processTemplateFromFile(string $fileName): void
     {
         $fileContents = file_get_contents(GeneralUtility::getFileAbsFileName($fileName));
-        if (\is_string($fileContents)) {
+        if (is_string($fileContents)) {
             $this->processTemplate($fileContents);
         }
     }
@@ -130,10 +130,10 @@ class Template
             $matches,
         );
 
-        foreach (\array_unique($matches[1]) as $markerName) {
+        foreach (array_unique($matches[1]) as $markerName) {
             /** @var non-empty-string $markerName */
             if (str_starts_with($markerName, 'LABEL_')) {
-                $this->labelMarkerNames[] = \strtolower($markerName);
+                $this->labelMarkerNames[] = strtolower($markerName);
             }
         }
     }
@@ -532,7 +532,7 @@ class Template
             $prefix .= '_';
         }
 
-        return \strtoupper($prefix . trim($markerName));
+        return strtoupper($prefix . trim($markerName));
     }
 
     public function render(): string
@@ -594,7 +594,7 @@ class Template
     protected function replaceSubparts(string $templateCode): string
     {
         $template = $this;
-        return (string)\preg_replace_callback(
+        return (string)preg_replace_callback(
             self::SUBPART_PATTERN,
             static fn(array $matches): string => $template->getSubpart($matches[1]),
             $templateCode,
@@ -622,7 +622,7 @@ class Template
     private function isMarkerNameValidWithHashes(string $markerName): bool
     {
         return isset($this->markers[$markerName])
-            || (bool)\preg_match('/^###[a-zA-Z](?:\\w*[a-zA-Z\\d])?###$/', $markerName);
+            || (bool)preg_match('/^###[a-zA-Z](?:\\w*[a-zA-Z\\d])?###$/', $markerName);
     }
 
     /**

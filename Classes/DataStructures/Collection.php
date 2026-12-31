@@ -134,7 +134,7 @@ class Collection extends \SplObjectStorage
         foreach ($this as $item) {
             if ($item->hasUid()) {
                 $uid = $item->getUid();
-                \assert($uid > 0);
+                assert($uid > 0);
                 $this->uids[$uid] = $uid;
             } else {
                 $this->hasItemWithoutUid = true;

@@ -86,7 +86,7 @@ abstract class AbstractDataMapper
             throw new \InvalidArgumentException(static::class . '::columns must not be empty.', 1_331_319_374);
         }
 
-        if (!\is_string($this->modelClassName)) {
+        if (!is_string($this->modelClassName)) {
             throw new \InvalidArgumentException(static::class . '::modelClassName must not be empty.', 1_331_319_378);
         }
 
@@ -247,7 +247,7 @@ abstract class AbstractDataMapper
         }
 
         $uid = $model->getUid();
-        \assert($uid > 0);
+        assert($uid > 0);
         try {
             $data = $this->retrieveRecordByUid($uid);
             $this->fillModel($model, $data);
@@ -367,7 +367,7 @@ abstract class AbstractDataMapper
     {
         $relationConfiguration = $this->getRelationConfigurationFromTca($key);
 
-        if (!\in_array($relationConfiguration['type'], ['select', 'inline', 'group'], true)) {
+        if (!in_array($relationConfiguration['type'], ['select', 'inline', 'group'], true)) {
             return false;
         }
 
@@ -463,7 +463,7 @@ abstract class AbstractDataMapper
 
         /** @var DatabaseColumn|null $relationData */
         $relationData = $data[$key] ?? null;
-        $uidList = \trim((string)($relationData ?? ''));
+        $uidList = trim((string)($relationData ?? ''));
         if ($uidList !== '') {
             $mapper = $this->getRelationMapperByKey($key);
             foreach (GeneralUtility::intExplode(',', $uidList, true) as $uid) {
@@ -522,7 +522,7 @@ abstract class AbstractDataMapper
             $queryResult = $this
                 ->getConnectionForTable($mnTable)
                 ->select([$leftColumn], $mnTable, [$rightColumn => $rightUid], [], [$orderBy => 'ASC']);
-            foreach (\array_column($queryResult->fetchAllAssociative(), $leftColumn) as $relationUid) {
+            foreach (array_column($queryResult->fetchAllAssociative(), $leftColumn) as $relationUid) {
                 // Some relations might have a junk 0 in it. We ignore it to avoid crashing.
                 if ((int)$relationUid <= 0) {
                     continue;
@@ -560,9 +560,9 @@ abstract class AbstractDataMapper
 
         /** @var DatabaseRow|false $data */
         $data = $query->executeQuery()->fetchAssociative();
-        if (!\is_array($data)) {
+        if (!is_array($data)) {
             throw new NotFoundException(
-                'No records found in the table "' . $tableName . '" matching: ' . \json_encode(
+                'No records found in the table "' . $tableName . '" matching: ' . json_encode(
                     $whereClauseParts,
                     JSON_THROW_ON_ERROR,
                 ),
@@ -754,11 +754,11 @@ abstract class AbstractDataMapper
             }
 
             // @phpstan-ignore-next-line This variable method access is okay.
-            $data[$key] = \is_object($dataItem) ? $dataItem->{$methodName}() : 0;
+            $data[$key] = is_object($dataItem) ? $dataItem->{$methodName}() : 0;
         }
 
         foreach ($data as &$dataItem) {
-            if (\is_bool($dataItem)) {
+            if (is_bool($dataItem)) {
                 $dataItem = (int)$dataItem;
             }
         }
@@ -832,7 +832,7 @@ abstract class AbstractDataMapper
     {
         $data = $model->getData();
 
-        foreach (\array_keys($this->relations) as $key) {
+        foreach (array_keys($this->relations) as $key) {
             $dataItem = $data[$key] ?? null;
             if (!($dataItem instanceof Collection) || !$this->isManyToManyRelationConfigured($key)) {
                 continue;
@@ -894,9 +894,9 @@ abstract class AbstractDataMapper
             }
 
             if (str_starts_with($foreignField, 'tx_')) {
-                $foreignKey = \ucfirst((string)\preg_replace('/tx_[a-z]+_/', '', $foreignField));
+                $foreignKey = ucfirst((string)preg_replace('/tx_[a-z]+_/', '', $foreignField));
             } else {
-                $foreignKey = \ucfirst($foreignField);
+                $foreignKey = ucfirst($foreignField);
             }
 
             $getter = 'get' . $foreignKey;
@@ -1021,7 +1021,7 @@ abstract class AbstractDataMapper
         }
 
         $uid = $model->getUid();
-        \assert($uid > 0);
+        assert($uid > 0);
         $this->uidsOfMemoryOnlyDummyModels[$uid] = true;
     }
 

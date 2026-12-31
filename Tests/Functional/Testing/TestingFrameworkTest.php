@@ -1145,7 +1145,7 @@ final class TestingFrameworkTest extends FunctionalTestCase
         $pageUid = $this->subject->createFrontEndPage();
         $this->subject->createFakeFrontEnd($pageUid);
 
-        $expected = \sprintf($expectedWithPlaceholder, $pageUid);
+        $expected = sprintf($expectedWithPlaceholder, $pageUid);
         self::assertSame($expected, GeneralUtility::getIndpEnv($key));
     }
 
