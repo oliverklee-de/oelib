@@ -17,6 +17,9 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
  */
 final class FlexformsConfigurationTest extends UnitTestCase
 {
+    /**
+     * @param non-empty-string $key
+     */
     private function buildContentObjectWithXmlFlexformsData(string $key, string $value): ContentObjectRenderer
     {
         $flexformsXml = '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
@@ -39,7 +42,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<string, array<string, mixed>> $data
+     * @param array<non-empty-string, mixed> $data
      */
     private function buildContentObjectWithArrayFlexformsData(array $data): ContentObjectRenderer
     {
@@ -74,7 +77,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @return array<string, array<array<string, string|array<string, mixed>|null>>>
+     * @return array<string, array{array<non-empty-string, mixed>}>
      */
     public static function noFlexformsDataDataProvider(): array
     {
@@ -102,7 +105,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<array<string, string|array<string, mixed>|null>> $contentObjectData
+     * @param array<non-empty-string, mixed> $contentObjectData
      */
     #[Test]
     #[DataProvider('noFlexformsDataDataProvider')]
@@ -116,7 +119,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<array<string, string|null>> $contentObjectData
+     * @param array<non-empty-string, mixed> $contentObjectData
      */
     #[Test]
     #[DataProvider('noFlexformsDataDataProvider')]
@@ -130,7 +133,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<array<string, string|null>> $contentObjectData
+     * @param array<non-empty-string, mixed> $contentObjectData
      */
     #[Test]
     #[DataProvider('noFlexformsDataDataProvider')]
@@ -284,7 +287,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @return array<string, list<array<string, array<string, array<string, array<string, mixed>>>>>>
+     * @return array<string, list<array<string, array<string, array<string, array<non-empty-string, mixed>>>>>>
      */
     public static function stringValueInArrayDataProvider(): array
     {
@@ -308,7 +311,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<string, array<string, array<string, array<string, array<string, array<string, mixed>>>>>> $data
+     * @param array<non-empty-string, mixed> $data
      */
     #[Test]
     #[DataProvider('stringValueInArrayDataProvider')]
@@ -330,7 +333,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @return array<string, list<array<string, array<string, array<string, array<string, mixed>>>>>>
+     * @return array<string, list<array<string, array<string, array<string, array<non-empty-string, mixed>>>>>>
      */
     public static function integerValueInArrayDataProvider(): array
     {
@@ -357,7 +360,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<string, array<string, array<string, array<string, array<string, array<string, mixed>>>>>> $data
+     * @param array<non-empty-string, mixed> $data
      */
     #[Test]
     #[DataProvider('integerValueInArrayDataProvider')]
@@ -378,7 +381,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @return array<string, list<array<string, array<string, array<string, array<string, mixed>>>>>>
+     * @return array<string, list<array<string, array<string, array<string, array<non-empty-string, mixed>>>>>>
      */
     public static function booleanValueInArrayDataProvider(): array
     {
@@ -405,7 +408,7 @@ final class FlexformsConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @param array<string, array<string, array<string, array<string, array<string, array<string, string>>>>>> $data
+     * @param array<non-empty-string, mixed> $data
      */
     #[Test]
     #[DataProvider('booleanValueInArrayDataProvider')]
